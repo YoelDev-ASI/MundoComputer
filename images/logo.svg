@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" fill="none">
+    <!-- Fondo Transparente -->
+    <rect width="200" height="200" fill="transparent" />
+    
+    <!-- Anillo Trasero -->
+    <path d="M 25,120 C 20,135 60,148 105,148 C 150,148 185,135 180,120 C 178,112 153,103 118,97" fill="none" stroke="#36434A" stroke-width="4" />
+    
+    <!-- Cuerpo del Planeta (Blanco puro) -->
+    <circle cx="105" cy="100" r="50" fill="#FFFFFF" />
+    
+    <!-- Anillo Delantero -->
+    <path d="M 180,120 C 185,105 145,92 100,92 C 55,92 20,105 25,120 C 28,128 53,137 88,143" fill="none" stroke="#36434A" stroke-width="4" />
+    
+    <!-- Píxeles recortados en el borde izquierdo (#373A3E para recortar sobre el fondo del encabezado) -->
+    <!-- Fila 1 -->
+    <rect x="52" y="80" width="10" height="10" fill="#373A3E" />
+    <rect x="62" y="80" width="10" height="10" fill="#373A3E" />
+    <!-- Fila 2 -->
+    <rect x="42" y="90" width="10" height="10" fill="#373A3E" />
+    <rect x="52" y="90" width="10" height="10" fill="#373A3E" />
+    <rect x="62" y="90" width="10" height="10" fill="#373A3E" />
+    <!-- Fila 3 -->
+    <rect x="47" y="100" width="10" height="10" fill="#373A3E" />
+    <rect x="57" y="100" width="10" height="10" fill="#373A3E" />
+    <!-- Fila 4 -->
+    <rect x="57" y="110" width="10" height="10" fill="#373A3E" />
+    <rect x="67" y="110" width="10" height="10" fill="#373A3E" />
+    <!-- Fila 5 -->
+    <rect x="67" y="120" width="10" height="10" fill="#373A3E" />
+    
+    <!-- Píxeles flotantes (blancos y acento azul marino) -->
+    <rect x="25" y="70" width="8" height="8" fill="#36434A" />
+    <rect x="38" y="72" width="8" height="8" fill="#FFFFFF" />
+    <rect x="20" y="83" width="8" height="8" fill="#36434A" />
+    <rect x="32" y="85" width="8" height="8" fill="#FFFFFF" />
+    <rect x="28" y="96" width="8" height="8" fill="#36434A" />
+</svg>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Detalle de Producto | Mundo Computer Web</title>
+    <meta id="meta-description" name="description" content="Encuentra los mejores periféricos gamer y hardware oficial en Mundo Computer Bolivia.">
+    <meta name="theme-color" content="#373A3E">
+    <link rel="icon" type="image/svg+xml" href="images/logo-dark.svg">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="product">
+    <meta property="og:locale" content="es_BO">
+    <meta property="og:site_name" content="Mundo Computer Web">
+    <meta property="og:title" content="Detalle de Producto | Mundo Computer Web">
+    <meta property="og:description" content="Periféricos gamer y hardware oficial con garantía y envíos a toda Bolivia.">
+
+    <!-- Detector temprano de plataforma -->
+    <script src="js/mobile/platform-detector.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS + Configuración Centralizada -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+
+    <!-- Alpine.js (versión fijada) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+    <!-- Estilos Modulares + Lupa exclusiva de ficha -->
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/product-zoom.css">
+</head>
+
+<body class="bg-gamer-negro text-gamer-blanco min-h-screen flex flex-col" x-data="productDetailData()">
+
+    <div id="site-header"></div>
+    <script src="js/layout.js"></script>
+    <script>window.MundoLayout.renderHeader({ productPage: true });</script>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 md:py-8 w-full">
+
+        <!-- Estado de Producto No Encontrado -->
+        <div x-show="initialized && !product" x-cloak class="text-center py-24 bg-gamer-carbon border border-gamer-gris rounded-3xl p-8 shadow-sm">
+            <svg class="w-16 h-16 text-gamer-plata mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h1 class="text-2xl font-bold text-gamer-blanco mb-2">Producto no encontrado</h1>
+            <p class="text-sm text-gamer-plata mb-6">El producto que buscas no existe o ha sido retirado del catálogo.</p>
+            <a href="categoria.html" class="inline-block bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] font-black text-xs uppercase px-6 py-3 rounded-xl transition-all">
+                Volver al Catálogo
+            </a>
+        </div>
+
+        <!-- CONTENEDOR DEL DETALLE DEL PRODUCTO -->
+        <template x-if="product">
+            <div>
+                <!-- Breadcrumbs -->
+                <nav aria-label="Ruta de navegación" class="text-xs text-gamer-plata mb-4 md:mb-6 flex flex-wrap items-center gap-2">
+                    <a href="index.html" class="hover:text-gamer-cyan transition-colors font-medium">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <a :href="'categoria.html?cat=' + product.category" class="hover:text-gamer-cyan transition-colors font-medium" x-text="categoryName(product.category)"></a>
+                    <span aria-hidden="true">/</span>
+                    <span class="text-gamer-blanco font-bold truncate max-w-xs sm:max-w-md" x-text="product.name"></span>
+                </nav>
+
+                <!-- GRID PRINCIPAL DE PRODUCTO -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 mb-8 md:mb-12">
+
+                    <!-- FOTO DEL PRODUCTO: HOVER MAGNIFIER + FULLSCREEN LIGHTBOX -->
+                    <div class="space-y-4">
+                        <div id="product-zoom-frame"
+                             class="product-zoom-frame"
+                             role="button"
+                             tabindex="0"
+                             aria-label="Ampliar imagen del producto en pantalla completa">
+                            <img id="product-zoom-img"
+                                 :src="product.image_url"
+                                 :alt="product.name"
+                                 class="product-zoom-img"
+                                 loading="eager"
+                                 fetchpriority="high"
+                                 draggable="false"
+                                 onerror="window.handleImgError(this)">
+                        </div>
+                    </div>
+
+                    <!-- INFORMACIÓN Y ACCIONES -->
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="text-xs uppercase font-extrabold tracking-widest text-gamer-cyan" x-text="product.brand || categoryName(product.category)"></span>
+                                <template x-if="product.is_new">
+                                    <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gamer-cyan text-white">Nuevo</span>
+                                </template>
+                                <template x-if="discountPercent > 0">
+                                    <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFC812] text-[#161616]" x-text="'-' + discountPercent + '%'"></span>
+                                </template>
+                            </div>
+
+                            <h1 class="text-2xl sm:text-3xl font-black text-gamer-blanco leading-tight mb-3" x-text="product.name"></h1>
+
+                            <!-- Disponibilidad de Stock -->
+                            <div class="flex flex-wrap items-center gap-3 mb-4 text-xs">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold border"
+                                      :class="product.stock > 5 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : (product.stock > 0 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-red-50 text-red-700 border-red-200')">
+                                    <span class="w-1.5 h-1.5 rounded-full" :class="product.stock > 5 ? 'bg-emerald-500' : (product.stock > 0 ? 'bg-amber-500' : 'bg-red-500')"></span>
+                                    <span x-text="product.stock > 5 ? 'Disponible (' + product.stock + ' uds.)' : (product.stock > 0 ? 'Últimas ' + product.stock + ' unidades' : 'Agotado')"></span>
+                                </span>
+                            </div>
+
+                            <!-- Precios -->
+                            <div class="flex items-baseline gap-3 pb-4 mb-4 border-b border-slate-300/70">
+                                <span class="text-3xl sm:text-4xl font-black text-gamer-cyan" x-text="window.formatPrice(product.price)"></span>
+                                <template x-if="product.old_price">
+                                    <span class="text-base text-gamer-plata line-through" x-text="window.formatPrice(product.old_price)"></span>
+                                </template>
+                            </div>
+
+                            <!-- Descripción -->
+                            <p class="text-sm text-gamer-plata leading-relaxed mb-4" x-text="product.description"></p>
+                        </div>
+
+                        <!-- ACCIONES: SELECTOR DE CANTIDAD + AÑADIR AL CARRITO -->
+                        <div class="space-y-3 pt-4 border-t border-slate-300/70">
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center bg-gamer-carbon border border-gamer-gris rounded-xl overflow-hidden h-12">
+                                    <button type="button"
+                                            @click="decreaseQty()"
+                                            :disabled="quantity <= 1"
+                                            :class="quantity <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:text-gamer-cyan hover:bg-gamer-gris/50 cursor-pointer'"
+                                            class="w-10 h-full flex items-center justify-center text-gamer-plata transition-colors font-bold text-lg"
+                                            aria-label="Disminuir cantidad"
+                                            title="Disminuir cantidad">-</button>
+                                    <span class="w-10 text-center text-sm font-black text-gamer-blanco" aria-live="polite" x-text="quantity"></span>
+                                    <button type="button"
+                                            @click="increaseQty()"
+                                            :disabled="quantity >= maxStock"
+                                            :class="quantity >= maxStock ? 'opacity-40 cursor-not-allowed' : 'hover:text-gamer-cyan hover:bg-gamer-gris/50 cursor-pointer'"
+                                            class="w-10 h-full flex items-center justify-center text-gamer-plata transition-colors font-bold text-lg"
+                                            aria-label="Aumentar cantidad"
+                                            title="Aumentar cantidad">+</button>
+                                </div>
+
+                                <button type="button"
+                                        @click="addToCart()"
+                                        :disabled="maxStock <= 0"
+                                        :class="maxStock <= 0 ? 'opacity-50 cursor-not-allowed bg-gray-300 text-gray-600' : 'bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616]'"
+                                        class="flex-1 h-12 font-black text-xs sm:text-sm uppercase tracking-wider px-6 rounded-xl flex items-center justify-center gap-2.5 transition-colors">
+                                    <svg class="w-5 h-5 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2.3" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                    <span x-text="maxStock <= 0 ? 'Sin Stock' : (justAdded ? '✓ Añadido al Carrito' : 'Añadir al Carrito')"></span>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <a href="carrito.html" class="h-11 bg-gamer-carbon hover:bg-gray-100 border border-gamer-gris text-gamer-blanco font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 transition-colors">
+                                    <span>Ver Carrito</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                                <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="h-11 bg-gamer-cyan hover:bg-[#273238] text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 transition-colors">
+                                    <span>Consultar por WhatsApp</span>
+                                </a>
+                            </div>
+
+                            <p class="text-[11px] text-center text-gamer-plata pt-1">
+                                Envíos diarios a La Paz, Cochabamba, Santa Cruz, Sucre, Tarija, Oruro, Potosí, Beni y Pando.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLA DE ESPECIFICACIONES TÉCNICAS -->
+                <section class="mb-8 md:mb-12" aria-labelledby="specs-heading">
+                    <h2 id="specs-heading" class="text-lg font-black uppercase tracking-wider text-gamer-blanco mb-4 md:mb-5 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
+                        Especificaciones Técnicas
+                    </h2>
+                    <div class="bg-gamer-carbon border border-gamer-gris rounded-2xl overflow-hidden shadow-sm">
+                        <table class="w-full text-xs sm:text-sm text-left">
+                            <tbody class="divide-y divide-gamer-gris">
+                                <template x-for="(val, key) in (product.specifications || {})" :key="key">
+                                    <tr class="hover:bg-gamer-gris/30 transition-colors">
+                                        <th scope="row" class="py-3 px-4 sm:px-6 font-bold text-gamer-plata w-1/3" x-text="key"></th>
+                                        <td class="py-3 px-4 sm:px-6 text-gamer-blanco font-medium" x-text="val"></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- PRODUCTOS RELACIONADOS -->
+                <section x-show="relatedProducts.length > 0" class="mb-2" aria-labelledby="related-heading">
+                    <h2 id="related-heading" class="text-lg font-black uppercase tracking-wider text-gamer-blanco mb-4 md:mb-5 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
+                        También te puede interesar
+                    </h2>
+                    <div class="pc-catalog-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                        <template x-for="rel in relatedProducts" :key="'rel-' + rel.id">
+                            <article class="pc-product-card group">
+                                <template x-if="window.getDiscountPercent(rel) > 0">
+                                    <span class="mc-discount-badge" :aria-label="window.getDiscountPercent(rel) + '% de descuento'">
+                                        <span class="mc-discount-badge__pct" x-text="window.getDiscountPercent(rel) + '%'"></span>
+                                        <span class="mc-discount-badge__off">OFF</span>
+                                    </span>
+                                </template>
+                                <a :href="'producto.html?slug=' + rel.slug" class="pc-product-image-wrap block">
+                                    <img :src="rel.image_url" :alt="rel.name" class="pc-product-image" loading="lazy" decoding="async" onerror="window.handleImgError(this)">
+                                </a>
+                                <div>
+                                    <span class="pc-product-brand" x-text="rel.brand"></span>
+                                    <h3 class="pc-product-title">
+                                        <a :href="'producto.html?slug=' + rel.slug" x-text="rel.name"></a>
+                                    </h3>
+                                    <div class="pc-price-wrap">
+                                        <template x-if="rel.old_price">
+                                            <span class="pc-price-old" x-text="window.formatPrice(rel.old_price)"></span>
+                                        </template>
+                                        <span class="pc-price-current" x-text="window.formatPrice(rel.price)"></span>
+                                    </div>
+                                </div>
+                            </article>
+                        </template>
+                    </div>
+                </section>
+            </div>
+        </template>
+    </main>
+
+    <div id="site-footer"></div>
+    <script>window.MundoLayout.renderFooter();</script>
+
+    <!-- SCRIPTS MODULARES -->
+    <script src="js/products.js" charset="UTF-8"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/product-zoom.js" charset="UTF-8"></script>
+    <script src="js/search.js"></script>
+    <script src="js/mobile/mobile-drawer.js"></script>
+    <script src="js/pc/pc-interactions.js"></script>
+    <script src="js/mobile/android-ui.js"></script>
+    <script src="js/mobile/ios-ui.js"></script>
+
+    <script>
+        function productDetailData() {
+            return {
+                initialized: false,
+                product: null,
+                relatedProducts: [],
+                whatsappUrl: '',
+                zoomInstance: null,
+                quantity: 1,
+                justAdded: false,
+                _addedTimer: null,
+
+                get maxStock() {
+                    return this.product ? Math.max(0, parseInt(this.product.stock, 10) || 0) : 0;
+                },
+
+                get discountPercent() {
+                    return window.getDiscountPercent ? window.getDiscountPercent(this.product) : 0;
+                },
+
+                increaseQty() {
+                    if (this.quantity < this.maxStock) {
+                        this.quantity++;
+                    }
+                },
+
+                decreaseQty() {
+                    if (this.quantity > 1) {
+                        this.quantity--;
+                    }
+                },
+
+                addToCart() {
+                    if (!this.product || !window.MundoCart || this.maxStock <= 0) return;
+                    const res = window.MundoCart.addItem(this.product, this.quantity);
+                    if (res && res.ok) {
+                        this.justAdded = true;
+                        clearTimeout(this._addedTimer);
+                        this._addedTimer = setTimeout(() => { this.justAdded = false; }, 1400);
+                    }
+                },
+
+                injectProductJsonLd(prod) {
+                    const schema = {
+                        '@context': 'https://schema.org',
+                        '@type': 'Product',
+                        name: prod.name,
+                        description: prod.description,
+                        brand: { '@type': 'Brand', name: prod.brand || 'Mundo Computer' },
+                        sku: `MCW-${prod.id}`,
+                        offers: {
+                            '@type': 'Offer',
+                            priceCurrency: 'BOB',
+                            price: Number(prod.price),
+                            availability: prod.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
+                        }
+                    };
+                    const script = document.createElement('script');
+                    script.type = 'application/ld+json';
+                    script.textContent = JSON.stringify(schema);
+                    document.head.appendChild(script);
+                },
+
+                init() {
+                    const params = new URLSearchParams(window.location.search);
+                    const slug = params.get('slug');
+                    const allProducts = window.PRODUCTS || [];
+
+                    if (slug) {
+                        this.product = allProducts.find(p => p.slug === slug) || null;
+                    } else if (allProducts.length > 0) {
+                        this.product = allProducts[0];
+                    }
+
+                    if (this.product) {
+                        document.title = `${this.product.name} | Mundo Computer Web`;
+                        const metaDesc = document.getElementById('meta-description');
+                        if (metaDesc) metaDesc.setAttribute('content', this.product.description);
+                        this.whatsappUrl = window.buildWhatsAppUrl(this.product);
+                        this.injectProductJsonLd(this.product);
+
+                        const sameCategory = allProducts.filter(p => p.category === this.product.category && p.id !== this.product.id);
+                        const otherProducts = allProducts.filter(p => p.id !== this.product.id && !sameCategory.some(s => s.id === p.id));
+                        this.relatedProducts = [...sameCategory, ...otherProducts].slice(0, 4);
+
+                        // Instancia única de Hover Magnifier + Fullscreen Lightbox
+                        this.$nextTick(() => {
+                            if (window.initProductZoom) {
+                                const gallery = [this.product.image_url]
+                                    .concat(Array.isArray(this.product.images) ? this.product.images : [])
+                                    .filter(Boolean);
+                                this.zoomInstance = window.initProductZoom({
+                                    frame: '#product-zoom-frame',
+                                    img: '#product-zoom-img',
+                                    images: gallery,
+                                    title: this.product.name,
+                                    zoomLevel: 2.05
+                                });
+                            }
+                        });
+                    }
+
+                    this.initialized = true;
+                },
+
+                categoryName(catKey) {
+                    return (window.CATEGORIES && window.CATEGORIES[catKey]) || catKey;
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>

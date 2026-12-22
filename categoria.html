@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="category-page-title">Catálogo Oficial | Mundo Computer Web</title>
+    <meta name="description" content="Explora nuestro catálogo gamer oficial en Bolivia: Teclados, Mouses, Auriculares, Monitores, Accesorios de Setup y Novedades con envíos a todo el país.">
+    <meta name="theme-color" content="#373A3E">
+    <link rel="icon" type="image/svg+xml" href="images/logo-dark.svg">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_BO">
+    <meta property="og:site_name" content="Mundo Computer Web">
+    <meta property="og:title" content="Catálogo Oficial | Mundo Computer Web">
+    <meta property="og:description" content="Teclados mecánicos, mouses gaming, auriculares, monitores y accesorios de setup con envío a toda Bolivia.">
+    <meta property="og:image" content="images/SetupFondo.jpg">
+
+    <!-- Detector temprano de plataforma -->
+    <script src="js/mobile/platform-detector.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS + Configuración Centralizada -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+
+    <!-- Alpine.js (versión fijada) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+    <!-- Estilos Modulares -->
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body class="bg-gamer-negro text-gamer-blanco min-h-screen flex flex-col" x-data="categoryPage()">
+
+    <div id="site-header"></div>
+    <script src="js/layout.js"></script>
+    <script>window.MundoLayout.renderHeader({ liveSearch: true });</script>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 md:py-6 w-full">
+
+        <!-- Breadcrumbs -->
+        <nav aria-label="Ruta de navegación" class="text-xs text-gamer-plata mb-4 flex items-center gap-2">
+            <a href="index.html" class="hover:text-gamer-cyan transition-colors font-medium">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-gamer-blanco font-bold" x-text="categoryTitle">Catálogo</span>
+        </nav>
+
+        <!-- CABECERA DE CATEGORÍA -->
+        <div class="rounded-2xl bg-gamer-carbon border border-gamer-gris p-6 sm:p-8 mb-8 shadow-sm">
+            <div class="max-w-2xl">
+                <h1 class="text-2xl sm:text-4xl font-black text-gamer-blanco uppercase tracking-tight mb-2" x-text="categoryTitle">Catálogo Oficial</h1>
+                <p class="text-xs sm:text-sm text-gamer-plata leading-relaxed" x-text="categoryDescription"></p>
+            </div>
+        </div>
+
+        <!-- LAYOUT DE CATÁLOGO: FILTROS + GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            <!-- BARRA LATERAL DE FILTROS (PC) -->
+            <aside class="hidden lg:block lg:col-span-1" aria-label="Filtros del catálogo">
+                <div class="pc-filter-sidebar sticky top-36">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-gamer-gris">
+                        <span class="text-xs font-black uppercase tracking-wider text-gamer-blanco">Filtros</span>
+                        <button type="button" @click="resetFilters()" class="text-[11px] text-gamer-cyan hover:underline font-semibold">Limpiar</button>
+                    </div>
+
+                    <!-- Filtro por Marcas -->
+                    <div class="pc-filter-group">
+                        <h2 class="pc-filter-title">Marcas</h2>
+                        <div class="space-y-1.5 max-h-56 overflow-y-auto">
+                            <template x-for="brand in availableBrands" :key="brand">
+                                <label class="pc-filter-option">
+                                    <input type="checkbox" :value="brand" x-model="selectedBrands" @change="filterProducts()" class="rounded bg-gamer-negro border-gamer-gris text-gamer-cyan focus:ring-gamer-cyan">
+                                    <span x-text="brand"></span>
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Solo Ofertas -->
+                    <div class="pc-filter-group">
+                        <label class="pc-filter-option font-semibold text-gamer-blanco">
+                            <input type="checkbox" x-model="onlyOffers" @change="filterProducts()" class="rounded bg-gamer-negro border-gamer-gris text-gamer-cyan focus:ring-gamer-cyan">
+                            <span>Solo productos en Oferta</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CONTENEDOR DE PRODUCTOS -->
+            <div class="lg:col-span-3">
+
+                <!-- BARRA DE HERRAMIENTAS SUPERIOR DEL GRID -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-gamer-carbon border border-gamer-gris rounded-xl p-3.5 mb-4">
+                    <div class="flex items-center gap-3">
+                        <!-- Botón Filtros para Móvil y Tablet (< lg) -->
+                        <button type="button"
+                                @click="mobileFiltersOpen = !mobileFiltersOpen"
+                                :aria-expanded="mobileFiltersOpen.toString()"
+                                aria-controls="mobile-filters-panel"
+                                class="lg:hidden inline-flex items-center gap-2 bg-gamer-negro hover:bg-gray-200 border border-gamer-gris text-gamer-blanco text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">
+                            <svg class="w-4 h-4 text-gamer-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                            </svg>
+                            <span>Filtros</span>
+                            <span x-show="activeFiltersCount > 0" x-cloak class="bg-[#FFC812] text-[#161616] text-[10px] font-black px-1.5 py-0.5 rounded-full" x-text="activeFiltersCount"></span>
+                        </button>
+
+                        <div class="text-xs text-gamer-plata font-medium" aria-live="polite">
+                            Mostrando <strong class="text-gamer-blanco font-bold" x-text="filteredList.length"></strong> productos
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <label for="sort-select" class="text-xs text-gamer-plata font-bold uppercase tracking-wider hidden sm:inline">Ordenar:</label>
+                        <select id="sort-select" x-model="sortBy" @change="filterProducts()" class="bg-gamer-negro border border-gamer-gris text-gamer-blanco text-xs font-semibold rounded-lg px-3 py-1.5 cursor-pointer">
+                            <option value="featured">Destacados</option>
+                            <option value="price-asc">Precio: Menor a Mayor</option>
+                            <option value="price-desc">Precio: Mayor a Menor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- PANEL DESPLEGABLE DE FILTROS PARA MÓVIL & TABLET (< lg) -->
+                <div id="mobile-filters-panel" x-show="mobileFiltersOpen" x-cloak class="lg:hidden bg-gamer-carbon border border-gamer-gris rounded-2xl p-4 mb-6 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-gamer-gris">
+                        <span class="text-xs font-black uppercase tracking-wider text-gamer-blanco">Filtrar productos</span>
+                        <button type="button" @click="resetFilters()" class="text-xs text-gamer-cyan hover:underline font-bold">Limpiar filtros</button>
+                    </div>
+
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-gamer-blanco block mb-2">Marcas</span>
+                        <div class="flex flex-wrap gap-2">
+                            <template x-for="brand in availableBrands" :key="'mob-' + brand">
+                                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors"
+                                       :class="selectedBrands.includes(brand) ? 'bg-gamer-cyan text-white border-gamer-cyan' : 'bg-gamer-negro text-gamer-blanco border-gamer-gris'">
+                                    <input type="checkbox" :value="brand" x-model="selectedBrands" @change="filterProducts()" class="sr-only">
+                                    <span x-text="brand"></span>
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-gamer-gris flex items-center justify-between">
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-gamer-blanco cursor-pointer">
+                            <input type="checkbox" x-model="onlyOffers" @change="filterProducts()" class="rounded border-gamer-gris text-gamer-cyan">
+                            <span>Solo productos en Oferta</span>
+                        </label>
+                        <button type="button" @click="mobileFiltersOpen = false" class="bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] text-xs font-black uppercase px-4 py-1.5 rounded-lg transition-colors">
+                            Aplicar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GRID DE PRODUCTOS -->
+                <div class="pc-catalog-grid grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6" x-show="filteredList.length > 0" x-cloak>
+                    <template x-for="product in filteredList" :key="product.id">
+                        <article class="pc-product-card group">
+                            <template x-if="window.getDiscountPercent(product) > 0">
+                                <span class="mc-discount-badge" :aria-label="window.getDiscountPercent(product) + '% de descuento'">
+                                    <span class="mc-discount-badge__pct" x-text="window.getDiscountPercent(product) + '%'"></span>
+                                    <span class="mc-discount-badge__off">OFF</span>
+                                </span>
+                            </template>
+                            <a :href="'producto.html?slug=' + product.slug" class="pc-product-image-wrap block">
+                                <img :src="product.image_url" :alt="product.name" class="pc-product-image" loading="lazy" decoding="async" onerror="window.handleImgError(this)">
+                            </a>
+
+                            <div>
+                                <span class="pc-product-brand" x-text="product.brand || (window.CATEGORIES[product.category] || product.category)"></span>
+                                <h3 class="pc-product-title">
+                                    <a :href="'producto.html?slug=' + product.slug" x-text="product.name"></a>
+                                </h3>
+
+                                <div class="pc-price-wrap">
+                                    <template x-if="product.old_price">
+                                        <span class="pc-price-old" x-text="window.formatPrice(product.old_price)"></span>
+                                    </template>
+                                    <span class="pc-price-current" x-text="window.formatPrice(product.price)"></span>
+                                </div>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+
+                <!-- SIN RESULTADOS -->
+                <div x-show="filteredList.length === 0" x-cloak class="text-center py-20 bg-gamer-carbon border border-gamer-gris rounded-2xl p-8">
+                    <div class="w-16 h-16 bg-gamer-gris rounded-full flex items-center justify-center mx-auto mb-4 text-gamer-plata">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gamer-blanco mb-2">No se encontraron productos</h3>
+                    <p class="text-sm text-gamer-plata mb-4">Intenta cambiar los filtros o el término de búsqueda.</p>
+                    <button type="button" @click="resetFilters()" class="bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-xl transition-all">
+                        Restablecer Filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script>window.MundoLayout.renderFooter();</script>
+
+    <!-- SCRIPTS MODULARES -->
+    <script src="js/products.js" charset="UTF-8"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/mobile/mobile-drawer.js"></script>
+    <script src="js/pc/pc-interactions.js"></script>
+    <script src="js/mobile/android-ui.js"></script>
+    <script src="js/mobile/ios-ui.js"></script>
+
+    <script>
+        function categoryPage() {
+            return {
+                activeCat: 'all',
+                searchQuery: '',
+                sortBy: 'featured',
+                onlyOffers: false,
+                selectedBrands: [],
+                availableBrands: [],
+                filteredList: [],
+                mobileFiltersOpen: false,
+                categoryTitle: 'Catálogo Completo',
+                categoryDescription: 'Explora todos los componentes y periféricos de alto rendimiento para tu setup.',
+                addedId: null,
+                _feedbackTimer: null,
+
+                get activeFiltersCount() {
+                    return this.selectedBrands.length + (this.onlyOffers ? 1 : 0);
+                },
+
+                init() {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const catParam = urlParams.get('cat');
+                    const searchParam = urlParams.get('search') || urlParams.get('q');
+
+                    if (catParam === 'ofertas') {
+                        this.onlyOffers = true;
+                        this.activeCat = 'ofertas';
+                    } else if (catParam) {
+                        this.activeCat = catParam;
+                    }
+
+                    if (searchParam) this.searchQuery = searchParam.slice(0, 100);
+
+                    // Marcas relevantes para la categoría activa
+                    const catScoped = this.getCategoryScopedProducts();
+                    const brands = new Set();
+                    catScoped.forEach(p => { if (p.brand) brands.add(p.brand); });
+                    this.availableBrands = Array.from(brands).sort((a, b) => a.localeCompare(b));
+
+                    this.updateCategoryHeaders();
+                    this.filterProducts();
+                },
+
+                getCategoryScopedProducts() {
+                    const all = [...(window.PRODUCTS || [])];
+                    if (this.activeCat === 'novedades') {
+                        return all.filter(p => p.is_new === true);
+                    }
+                    if (this.activeCat !== 'all' && this.activeCat !== 'ofertas') {
+                        return all.filter(p => p.category === this.activeCat);
+                    }
+                    return all;
+                },
+
+                updateCategoryHeaders() {
+                    const meta = {
+                        ofertas: ['Ofertas Especiales', 'Periféricos y componentes seleccionados con descuentos y precios promocionales.', 'Ofertas Especiales | Mundo Computer Web'],
+                        keyboards: ['Teclados Mecánicos & Gamer', 'Teclados mecánicos, switches ópticos y sensores magnéticos Hall Effect con Rapid Trigger para máxima respuesta.', 'Teclados Mecánicos & Gamer | Mundo Computer Web'],
+                        accessories: ['Accesorios & Decoración de Setup', 'Figuras coleccionables, barras de luz para monitor, soportes RGB con hub USB y mousepads gigantes XXL.', 'Accesorios para Setup | Mundo Computer Web'],
+                        novedades: ['Novedades y Nuevos Ingresos', 'Los últimos periféricos y hardware lanzados al mercado gamer, recién llegados a Bolivia para despacho inmediato.', 'Novedades y Nuevos Productos | Mundo Computer Web'],
+                        mice: ['Mouses Gamer de Alta Precisión', 'Sensores ópticos de alta precisión, pesos ultraligeros y switches ópticos de durabilidad extrema.', 'Mouses Gamer | Mundo Computer Web'],
+                        headsets: ['Auriculares & Audio Gamer', 'Inmersión acústica total, sonido envolvente 7.1, almohadillas memory foam y micrófonos con cancelación de ruido.', 'Auriculares Gamer | Mundo Computer Web'],
+                        monitors: ['Monitores de Alto Rendimiento', 'Paneles OLED, IPS y Curvos con tasas de refresco desde 144Hz hasta 240Hz para gaming competitivo.', 'Monitores Gamer | Mundo Computer Web']
+                    };
+                    const [title, desc, docTitle] = meta[this.activeCat] || [
+                        'Catálogo Gamer Oficial',
+                        'Todos los periféricos y componentes disponibles para despacho inmediato a nivel nacional.',
+                        'Catálogo Oficial | Mundo Computer Web'
+                    ];
+                    this.categoryTitle = title;
+                    this.categoryDescription = desc;
+                    document.title = docTitle;
+                },
+
+                filterProducts() {
+                    let prods = this.getCategoryScopedProducts();
+
+                    if (this.searchQuery.trim() !== '') {
+                        const q = this.searchQuery.trim().toLowerCase();
+                        prods = prods.filter(p =>
+                            p.name.toLowerCase().includes(q) ||
+                            p.description.toLowerCase().includes(q) ||
+                            (p.brand && p.brand.toLowerCase().includes(q)) ||
+                            (window.CATEGORIES && window.CATEGORIES[p.category] && window.CATEGORIES[p.category].toLowerCase().includes(q))
+                        );
+                    }
+
+                    if (this.onlyOffers) {
+                        prods = prods.filter(p => p.is_offer === true);
+                    }
+
+                    if (this.selectedBrands.length > 0) {
+                        prods = prods.filter(p => this.selectedBrands.includes(p.brand));
+                    }
+
+                    if (this.sortBy === 'price-asc') {
+                        prods.sort((a, b) => Number(a.price) - Number(b.price));
+                    } else if (this.sortBy === 'price-desc') {
+                        prods.sort((a, b) => Number(b.price) - Number(a.price));
+                    } else {
+                        prods.sort((a, b) => (b.is_featured ? 1 : 0) - (a.is_featured ? 1 : 0));
+                    }
+
+                    this.filteredList = prods;
+                },
+
+                resetFilters() {
+                    this.searchQuery = '';
+                    this.selectedBrands = [];
+                    this.sortBy = 'featured';
+                    if (this.activeCat === 'ofertas') {
+                        this.activeCat = 'all';
+                        this.onlyOffers = false;
+                        this.updateCategoryHeaders();
+                    } else {
+                        this.onlyOffers = false;
+                    }
+                    this.filterProducts();
+                },
+
+                addWithFeedback(prod) {
+                    if (!window.MundoCart) return;
+                    const res = window.MundoCart.addItem(prod);
+                    if (res && res.ok) {
+                        this.addedId = prod.id;
+                        clearTimeout(this._feedbackTimer);
+                        this._feedbackTimer = setTimeout(() => { this.addedId = null; }, 1200);
+                    }
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>

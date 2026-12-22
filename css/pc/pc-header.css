@@ -1,0 +1,406 @@
+/* ==========================================================================
+   🖥️ CONFIGURACIÓN DE UI: COMPUTADORA (PC / DESKTOP) - ENCABEZADO Y BUSCADOR
+   Archivo: css/pc/pc-header.css
+   Paleta Oficial: #161616, #393E46, #36434A, #EEEEEE
+   ========================================================================== */
+
+/* Barra de Anuncios y Confianza Superior */
+.pc-topbar {
+    background-color: #F8F9FA;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: #596273;
+}
+
+.pc-topbar-highlight {
+    color: #161616;
+    font-weight: 700;
+}
+
+/* Encabezado Principal de Escritorio */
+.pc-main-header {
+    background-color: #373A3E;
+    border-bottom: 1px solid #484C52;
+    position: relative;
+    z-index: 40;
+    transition: box-shadow 0.25s ease;
+}
+
+/* En PC / Laptops / Pantallas Grandes: Header fijo al hacer scroll hacia abajo */
+@media (min-width: 769px) {
+    .pc-main-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 50 !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    body {
+        padding-top: 0 !important;
+    }
+}
+
+.platform-pc .pc-main-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.platform-pc body {
+    padding-top: 0 !important;
+}
+
+/* En Móvil, Android e iOS: El encabezado es FIXED (anclado permanentemente arriba) */
+@media (max-width: 768px) {
+    .pc-main-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 60 !important;
+        background-color: rgba(55, 58, 62, 0.98) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    body {
+        padding-top: var(--mobile-header-height, 64px) !important;
+    }
+}
+
+.platform-android .pc-main-header,
+.platform-ios .pc-main-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 60 !important;
+    background-color: rgba(55, 58, 62, 0.98) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+.platform-android body,
+.platform-ios body {
+    padding-top: var(--mobile-header-height, 64px) !important;
+}
+
+/* Buscador Central Prominente para PC */
+.pc-search-container {
+    max-width: 680px;
+    width: 100%;
+}
+
+/* Alineación limpia del logo en el encabezado de PC */
+@media (min-width: 769px) {
+    .pc-desktop-logo,
+    .pc-main-header a.pc-header-logo-link {
+        transform: none;
+    }
+}
+
+.pc-search-box {
+    display: flex;
+    align-items: center;
+    background-color: #2B2E32;
+    border: none;
+    border-radius: 9999px;
+    padding: 9px 18px;
+    transition: background-color 0.2s ease;
+    box-shadow: none;
+    outline: none;
+}
+
+.pc-search-box:hover,
+.pc-search-box:focus-within {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: #24272A;
+}
+
+.pc-category-select {
+    background: transparent;
+    color: #CFCFD8;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-right: 1px solid #4A4E55;
+    padding-right: 12px;
+    margin-right: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.pc-category-select option {
+    background-color: #373A3E;
+    color: #FFFFFF;
+}
+
+.pc-search-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #FFFFFF;
+    font-size: 13.5px;
+}
+
+.pc-search-input:focus,
+.pc-search-input:focus-visible {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.pc-search-input::placeholder {
+    color: #989BA5;
+}
+
+.pc-search-btn {
+    background-color: #FFC812;
+    color: #161616;
+    border: none;
+    border-radius: 9999px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-shadow: none;
+}
+
+.pc-search-btn:hover {
+    background-color: #E5B20D;
+    box-shadow: none;
+}
+
+/* Iconos y Botones de Acción del Encabezado (Carrito, Menú, Búsqueda) */
+.header-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #CFCFD8;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 10px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.header-menu-btn svg {
+    color: #CFCFD8;
+    stroke: #CFCFD8;
+}
+
+.header-menu-btn:hover,
+.header-menu-btn:active,
+.header-menu-btn.is-active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.header-menu-btn:hover svg,
+.header-menu-btn:active svg {
+    color: #FFFFFF;
+    stroke: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .header-menu-btn {
+        display: flex;
+    }
+}
+
+.header-search-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #CFCFD8;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 10px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-search-toggle-btn svg {
+    color: #CFCFD8 !important;
+    stroke: #CFCFD8 !important;
+}
+
+.header-search-toggle-btn:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.header-search-toggle-btn:hover svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+.header-cart-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #CFCFD8;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 10px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-cart-btn svg {
+    color: #CFCFD8 !important;
+    stroke: #CFCFD8 !important;
+}
+
+.header-cart-btn:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.header-cart-btn:hover svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+.header-cart-btn .cart-count-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9999px;
+    background-color: #FFC812;
+    color: #161616;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    border: 1.5px solid #373A3E;
+}
+
+.pc-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #596273;
+    padding: 8px 12px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pc-action-btn:hover {
+    color: #36434A;
+    background-color: #F3F4F6;
+}
+
+/* Sub-Barra de Navegación Horizontal (Categorías dedicadas) - Integrada en un solo bloque */
+.pc-subnav {
+    background-color: transparent !important;
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    padding: 0 0 6px 0;
+    margin-top: -4px;
+}
+
+.pc-subnav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.pc-subnav-list::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.pc-subnav-link {
+    display: inline-block;
+    padding: 4px 2px 8px 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #CFCFD8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.pc-subnav-link:hover {
+    color: #FFFFFF;
+}
+
+/* Línea indicadora activa */
+.pc-subnav-link.pc-nav-active,
+.pc-subnav-link.active {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.pc-subnav-link.pc-nav-active::after,
+.pc-subnav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #FFFFFF;
+    border-radius: 3px 3px 0 0;
+    box-shadow: none;
+}
+
+/* Badge especial para Novedades */
+.pc-badge-new {
+    background-color: #36434A;
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 9999px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+/* Barra de búsqueda móvil: oculta permanentemente en PC / Desktop */
+#mobile-search-bar {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    #mobile-search-bar:not(.hidden) {
+        display: block !important;
+        border-top: 1px solid #484C52 !important;
+    }
+}

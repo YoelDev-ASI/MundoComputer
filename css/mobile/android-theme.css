@@ -1,0 +1,79 @@
+/* ==========================================================================
+   🤖 CONFIGURACIÓN DE UI: ANDROID (MATERIAL DESIGN 3)
+   Archivo: css/mobile/android-theme.css
+   Paleta Oficial: #161616, #393E46, #36434A, #EEEEEE
+   ========================================================================== */
+
+/* Clases activadas bajo el selector .platform-android */
+.platform-android {
+    --md-sys-color-primary: #36434A;
+    --md-sys-color-surface: #FFFFFF;
+    --md-sys-color-on-surface: #161616;
+}
+
+.platform-android body {
+    font-family: 'Roboto', 'Outfit', sans-serif;
+    background-color: #E3E7EA;
+    color: #161616;
+}
+
+/* Efecto de Onda Táctil (Ripple) Material 3 */
+.android-ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(54, 67, 74, 0.25);
+    transform: scale(0);
+    animation: android-ripple-anim 0.55s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes android-ripple-anim {
+    to {
+        transform: scale(3.5);
+        opacity: 0;
+    }
+}
+
+/* Floating Action Button (FAB) en Tono Limpio y Oscuro */
+.platform-android .android-fab {
+    display: flex !important;
+    position: fixed;
+    bottom: 84px;
+    right: 18px;
+    z-index: 40;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background-color: #FFC812;
+    color: #161616;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(255, 200, 18, 0.4);
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.platform-android .android-fab:active {
+    transform: scale(0.92);
+}
+
+/* Tarjetas elevadas estilo Material */
+.platform-android .pc-product-card {
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Quitar Hover Lift (Elevación) en Android */
+.platform-android .pc-product-card:hover,
+.platform-android .pc-product-card:active {
+    transform: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Top App Bar Android */
+.platform-android .mobile-top-bar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}

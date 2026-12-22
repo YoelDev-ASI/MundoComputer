@@ -1,0 +1,386 @@
+/* ==========================================================================
+   📱 CONFIGURACIÓN DE UI: ANDROID E IOS - BASE MÓVIL COMÚN
+   Archivo: css/mobile/mobile-base.css
+   Paleta: Azul oscuro, Cyan y Carbono
+   ========================================================================== */
+
+/* Barra de Navegación Inferior Móvil (Desactivada a solicitud del usuario) */
+.mobile-bottom-nav {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .mobile-bottom-nav {
+        display: none !important;
+    }
+
+    body {
+        padding-bottom: 0 !important;
+    }
+}
+
+.platform-android .mobile-bottom-nav,
+.platform-ios .mobile-bottom-nav {
+    display: none !important;
+}
+
+.platform-android body,
+.platform-ios body {
+    padding-bottom: 0 !important;
+}
+
+.mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: color 0.2s;
+}
+
+.mobile-nav-item.active,
+.mobile-nav-item:hover {
+    color: #36434A;
+}
+
+.mobile-nav-item svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Ocultar elementos exclusivos de PC en modo móvil */
+.platform-android .pc-only,
+.platform-ios .pc-only {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .pc-only {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   📱 CONFIGURACIÓN UNIFICADA DE CATÁLOGO Y PRODUCTOS PARA ANDROID & IOS
+   - 2 Columnas de productos en pantallas móviles
+   - Ocultar botón 'Comprar Ahora' en móvil
+   - Ocultar badge 'OFERTA' / 'DESTACADO' en móvil
+   - Ocultar variantes de color en móvil
+   - Sin efectos de vibración en las tarjetas de producto
+   ========================================================================== */
+@media (max-width: 768px) {
+    .pc-catalog-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .pc-product-card {
+        padding: 10px !important;
+        border-radius: 14px !important;
+        background-color: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: transparent !important;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    /* Desactivar Hover Lift (Elevación / Flotación) en móviles */
+    .pc-product-card:hover,
+    .pc-product-card:active {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    .pc-product-image-wrap {
+        aspect-ratio: 16 / 11 !important;
+        border-radius: 10px !important;
+        margin-bottom: 8px !important;
+        background-color: #F8F9FA !important;
+        border: 1px solid #F0F2F5 !important;
+    }
+
+    .mc-discount-badge {
+        top: 0;
+        right: 0;
+        min-width: 34px;
+        padding: 9px 6px 5px;
+        border-radius: 0 14px 6px 6px;
+        box-shadow: none;
+    }
+
+    .mc-discount-badge::after {
+        bottom: -5px;
+        border-left-width: 4px;
+        border-right-width: 4px;
+        border-top-width: 6px;
+    }
+
+    .mc-discount-badge__pct {
+        font-size: 11px;
+    }
+
+    .mc-discount-badge__off {
+        font-size: 7.5px;
+    }
+
+    .pc-card-actions {
+        display: none !important;
+    }
+
+    .pc-badge-destacado,
+    .pc-badge-sale,
+    .pc-badge-new-item {
+        display: none !important;
+    }
+
+    .pc-color-swatches {
+        display: none !important;
+    }
+
+    .pc-product-brand {
+        font-size: 9px !important;
+        margin-bottom: 2px !important;
+        letter-spacing: 0.04em !important;
+        color: #36434A !important;
+    }
+
+    .pc-product-title {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        min-height: 32px !important;
+        margin-bottom: 6px !important;
+        color: #161616 !important;
+    }
+
+    .pc-price-wrap {
+        margin-bottom: 2px !important;
+        gap: 6px !important;
+        align-items: baseline !important;
+    }
+
+    .pc-price-old {
+        font-size: 11px !important;
+        color: #9CA3AF !important;
+    }
+
+    .pc-price-current {
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        color: #36434A !important;
+    }
+}
+
+.platform-android .pc-catalog-grid,
+.platform-ios .pc-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+.platform-android .pc-card-actions,
+.platform-ios .pc-card-actions,
+.platform-android .pc-badge-destacado,
+.platform-ios .pc-badge-destacado,
+.platform-android .pc-color-swatches,
+.platform-ios .pc-color-swatches {
+    display: none !important;
+}
+
+.platform-android .pc-product-card,
+.platform-ios .pc-product-card {
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+/* Desactivar Hover Lift (Elevación) exclusivamente en Android e iOS */
+.platform-android .pc-product-card:hover,
+.platform-android .pc-product-card:active,
+.platform-ios .pc-product-card:hover,
+.platform-ios .pc-product-card:active {
+    transform: none !important;
+}
+
+
+
+/* ==========================================================================
+   📱 MENÚ LATERAL DESPLEGABLE (OFF-CANVAS DRAWER) - ESTILO MATE PROFESIONAL
+   ========================================================================== */
+#mobile-drawer {
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    top: var(--mobile-header-height, 64px) !important;
+    height: calc(100% - var(--mobile-header-height, 64px)) !important;
+    height: calc(100dvh - var(--mobile-header-height, 64px)) !important;
+    z-index: 50 !important;
+}
+
+#drawer-backdrop {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+#drawer-panel {
+    top: var(--mobile-header-height, 64px) !important;
+    bottom: 0 !important;
+    height: calc(100% - var(--mobile-header-height, 64px)) !important;
+    height: calc(100dvh - var(--mobile-header-height, 64px)) !important;
+    width: 245px !important;
+    max-width: 75vw !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    padding-top: 0 !important;
+    background-color: #FFFFFF !important;
+    border-right: 1px solid #E5E7EB !important;
+}
+
+/* Ocultar cabecera redundante del drawer (logo y botón X) para que el menú
+   se integre perfectamente bajo el encabezado principal que permanece fijo */
+.drawer-header,
+#drawer-header {
+    display: none !important;
+}
+
+.drawer-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #161616;
+    text-decoration: none;
+    border-bottom: 1px solid #F3F4F6;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.drawer-nav-link:hover,
+.drawer-nav-link:active {
+    background-color: #F8F9FA;
+    color: #36434A;
+}
+
+.drawer-submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: #F8F9FA;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.drawer-sublink {
+    display: block;
+    padding: 9px 18px 9px 55px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #596273;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.drawer-sublink:hover,
+.drawer-sublink:active {
+    color: #36434A;
+    background-color: #FFFFFF;
+}
+
+.drawer-contact-link {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.drawer-contact-link:hover,
+.drawer-contact-link:active {
+    background-color: #F8F9FA;
+    color: #36434A;
+}
+
+/* ==========================================================================
+   🧾 DETALLE DE PEDIDO (pedido.html): CENTRADO EXCLUSIVO EN ANDROID & IOS
+   Centrado del bloque de precio con diseño sobrio sin resplandores
+   ========================================================================== */
+@media (max-width: 640px) {
+    .order-total-block {
+        text-align: center !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        width: 100% !important;
+        max-width: 360px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+        color: #161616 !important;
+    }
+}
+
+.platform-android .order-total-block,
+.platform-ios .order-total-block {
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+    color: #161616 !important;
+}
+
+/* ==========================================================================
+   🍔 MENÚ 3 BARRAS EN DISPOSITIVOS MÓVILES (ANDROID E IOS)
+   Visible y en posición destacada en cabecera móvil
+   ========================================================================== */
+.platform-android .header-menu-btn,
+.platform-ios .header-menu-btn {
+    display: flex !important;
+}
+
+/* ==========================================================================
+   🎮 HERO BANNER MÓVIL: CARRUSEL CENTRADO CON ESPACIO EN TODOS LOS BORDES
+   En PC se muestra .pc-hero-banner completo; en móviles el carrusel de 3 imágenes.
+   ========================================================================== */
+@media (max-width: 768px) {
+    .pc-hero-banner {
+        display: none !important;
+    }
+
+    .mobile-hero-banner {
+        display: block !important;
+        width: 100%;
+    }
+
+    .setup-banner-overlay,
+    .setup-banner-content {
+        display: none !important;
+    }
+}
+
+.platform-android .pc-hero-banner,
+.platform-ios .pc-hero-banner,
+.platform-android .setup-banner-overlay,
+.platform-ios .setup-banner-overlay,
+.platform-android .setup-banner-content,
+.platform-ios .setup-banner-content {
+    display: none !important;
+}
+
+.platform-android .mobile-hero-banner,
+.platform-ios .mobile-hero-banner {
+    display: block !important;
+    width: 100%;
+}
+
+
+
+
+
+
+
+

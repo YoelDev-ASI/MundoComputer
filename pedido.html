@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Pedido | Mundo Computer Web</title>
+    <meta name="description" content="Ticket de cotización y detalle de pedido digital de Mundo Computer Web.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#373A3E">
+    <link rel="icon" type="image/svg+xml" href="images/logo-dark.svg">
+
+    <!-- Detector temprano de plataforma -->
+    <script src="js/mobile/platform-detector.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS + Configuración Centralizada -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+
+    <!-- Alpine.js (versión fijada) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+    <!-- Estilos Modulares -->
+    <link rel="stylesheet" href="css/app.css">
+
+    <style>
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-card {
+                border: 1px solid #e2e8f0 !important;
+                background: #ffffff !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+            }
+            .print-text-dark {
+                color: #0f172a !important;
+            }
+            .print-text-muted {
+                color: #64748b !important;
+            }
+            .print-border {
+                border-color: #cbd5e1 !important;
+            }
+            table {
+                table-layout: fixed !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gamer-negro text-gamer-blanco min-h-screen py-8 px-4 sm:px-6 lg:px-8 flex flex-col justify-between" x-data="orderView()">
+
+    <main id="main-content" class="max-w-3xl mx-auto w-full">
+
+        <!-- Barra de Acciones Superior (Oculta al Imprimir) -->
+        <div class="no-print flex flex-wrap items-center justify-between mb-6 gap-3">
+            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-gamer-blanco hover:text-gamer-cyan transition-colors bg-white hover:bg-gray-100 border border-gamer-gris px-4 py-2 rounded-xl shadow-sm">
+                <span>&larr; Ir a la Tienda</span>
+            </a>
+            <div class="flex items-center gap-2" x-show="order.items.length > 0" x-cloak>
+                <a :href="getWhatsAppUrl()" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gamer-cyan hover:bg-[#273238] px-4 py-2 rounded-xl transition-colors shadow-sm">
+                    <span>Enviar por WhatsApp</span>
+                </a>
+                <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 text-xs font-bold text-gamer-blanco bg-white hover:bg-gray-100 border border-gamer-gris px-4 py-2 rounded-xl transition-all shadow-sm">
+                    <svg class="w-4 h-4 text-gamer-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    <span>Guardar PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ESTADO VACÍO / ENLACE INVÁLIDO -->
+        <div x-show="initialized && order.items.length === 0" x-cloak class="bg-gamer-carbon border border-gamer-gris rounded-3xl p-8 sm:p-12 text-center shadow-sm">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gamer-negro flex items-center justify-center text-gamer-plata">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-black text-gamer-blanco mb-2">No se encontraron productos en este pedido</h1>
+            <p class="text-xs sm:text-sm text-gamer-plata max-w-md mx-auto mb-6">
+                El enlace del ticket está incompleto o tu carrito se encuentra vacío. Agrega productos desde el catálogo para generar un nuevo comprobante.
+            </p>
+            <a href="categoria.html" class="inline-block bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] font-black text-xs uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">
+                Explorar Catálogo
+            </a>
+        </div>
+
+        <!-- TARJETA DEL TICKET DIGITAL -->
+        <div x-show="initialized && order.items.length > 0" x-cloak class="print-card bg-gamer-carbon border border-gamer-gris rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
+
+            <!-- Encabezado del Ticket -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-gamer-gris print-border">
+                <div class="flex items-center gap-3.5">
+                    <img src="images/logo-dark.svg" alt="Mundo Computer" class="w-12 h-12 object-contain rounded-xl" width="48" height="48">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-black text-gamer-blanco print-text-dark tracking-tight">MUNDO COMPUTER</h1>
+                        <p class="text-xs text-gamer-plata print-text-muted">Hardware &amp; Periféricos Gamer Bolivia</p>
+                    </div>
+                </div>
+
+                <div class="text-left sm:text-right">
+                    <div class="text-xs font-bold uppercase tracking-wider text-gamer-cyan print-text-dark mb-1">
+                        Resumen de Pedido
+                    </div>
+                    <div class="text-sm font-black text-gamer-blanco print-text-dark">
+                        N° de Pedido: <span class="text-gamer-cyan" x-text="order.id"></span>
+                    </div>
+                    <div class="text-xs text-gamer-plata print-text-muted mt-0.5" x-text="orderDateFormatted"></div>
+                </div>
+            </div>
+
+            <!-- Tabla de Productos Cotizados -->
+            <div class="py-6">
+                <h2 class="text-xs uppercase font-extrabold tracking-widest text-gamer-cyan print-text-dark mb-4">Detalle de los Productos</h2>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[500px] sm:min-w-0 text-left border-collapse table-fixed">
+                        <thead>
+                            <tr class="border-b border-gamer-gris print-border text-[11px] uppercase tracking-wider text-gamer-plata print-text-muted">
+                                <th scope="col" class="pb-3 font-bold w-[46%]">Producto</th>
+                                <th scope="col" class="pb-3 font-bold text-center w-[18%] whitespace-nowrap px-2">Cant.</th>
+                                <th scope="col" class="pb-3 font-bold text-right w-[18%] whitespace-nowrap px-3">Precio Unit.</th>
+                                <th scope="col" class="pb-3 font-bold text-right w-[18%] whitespace-nowrap pl-3 pr-1">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gamer-gris/40 print-border text-xs sm:text-sm">
+                            <template x-for="item in order.items" :key="item.id">
+                                <tr>
+                                    <td class="py-3.5 pr-3">
+                                        <div class="flex items-center gap-3">
+                                            <template x-if="item.img">
+                                                <img :src="item.img" :alt="item.name" class="w-10 h-10 object-cover rounded-lg bg-[#F8F9FA] border border-gamer-gris flex-shrink-0" loading="lazy" onerror="window.handleImgError(this)">
+                                            </template>
+                                            <div class="min-w-0">
+                                                <div class="font-bold text-gamer-blanco print-text-dark" x-text="item.name"></div>
+                                                <div class="text-[11px] text-gamer-plata" x-text="'Código: MCW-' + item.id"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3.5 text-center font-bold text-gamer-blanco print-text-dark whitespace-nowrap px-2" x-text="item.qty"></td>
+                                    <td class="py-3.5 text-right text-gamer-plata print-text-dark whitespace-nowrap px-3" x-text="'Bs. ' + Number(item.price).toLocaleString('es-BO')"></td>
+                                    <td class="py-3.5 text-right font-black text-gamer-cyan print-text-dark whitespace-nowrap pl-3 pr-1" x-text="'Bs. ' + (item.price * item.qty).toLocaleString('es-BO')"></td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Resumen de Costos y Total -->
+            <div class="pt-6 border-t border-gamer-gris print-border flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-xs text-gamer-plata print-text-muted space-y-1.5 text-center sm:text-left w-full sm:w-auto bg-[#F8F9FA] sm:bg-transparent p-3 sm:p-0 rounded-2xl sm:rounded-none border border-gamer-gris sm:border-0">
+                    <p class="flex items-center justify-center sm:justify-start gap-1.5 font-medium">
+                        <span class="text-gamer-cyan font-bold" aria-hidden="true">✓</span> <strong>Envíos:</strong> A coordinar con el cliente (todo Bolivia).
+                    </p>
+                    <p class="flex items-center justify-center sm:justify-start gap-1.5 font-medium">
+                        <span class="text-gamer-cyan font-bold" aria-hidden="true">✓</span> <strong>Método de Pago:</strong> QR Simple / Transferencia Bancaria.
+                    </p>
+                    <p class="text-[11px] text-gamer-plata pt-1">
+                        Precios verificados automáticamente con el catálogo oficial vigente.
+                    </p>
+                </div>
+
+                <div class="order-total-block w-full max-w-sm sm:max-w-none sm:w-auto mx-auto sm:mx-0 bg-[#F8F9FA] border border-gamer-gris print-border rounded-2xl p-5 text-center sm:text-right flex flex-col items-center sm:items-end justify-center shadow-sm">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gamer-plata mb-0.5">Total Referencial</span>
+                    <div class="text-3xl sm:text-4xl font-black text-gamer-cyan print-text-dark tracking-tight">
+                        <span x-text="'Bs. ' + Number(order.total).toLocaleString('es-BO')"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie del Ticket -->
+            <div class="mt-8 pt-6 border-t border-gamer-gris print-border bg-[#F8F9FA] -mx-6 -mb-6 sm:-mx-10 sm:-mb-10 p-6 sm:p-8 rounded-b-3xl">
+                <div class="text-xs text-gamer-plata print-text-muted text-center">
+                    <p class="font-bold text-gamer-blanco print-text-dark mb-1">Mundo Computer Bolivia</p>
+                    <p>Atención y consultas: +591 67735846 | Lunes a Sábado de 09:00 a 19:30</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print text-center text-xs text-gamer-plata py-6 mt-16 sm:mt-24 pb-12">
+        <p>&copy; 2026 Mundo Computer Web. Todos los derechos reservados. Hardware &amp; Gaming Store Bolivia.</p>
+    </footer>
+
+    <!-- Catálogo oficial para reconstrucción y verificación autoritativa de precios -->
+    <script src="js/products.js" charset="UTF-8"></script>
+
+    <script>
+        function orderView() {
+            return {
+                initialized: false,
+                order: {
+                    id: '',
+                    total: 0,
+                    date: new Date().toISOString(),
+                    items: []
+                },
+                orderDateFormatted: '',
+
+                sanitizeOrderId(rawId) {
+                    if (typeof rawId === 'string' && /^MC-[A-Z0-9-]{3,16}$/i.test(rawId.trim())) {
+                        return rawId.trim().toUpperCase();
+                    }
+                    return 'MC-WEB';
+                },
+
+                /**
+                 * Reconstruye artículos EXCLUSIVAMENTE desde el catálogo oficial (window.PRODUCTS)
+                 * para impedir falsificación de precios, nombres, imágenes o cantidades negativas.
+                 */
+                resolveCatalogItems(pairs) {
+                    const catalog = window.PRODUCTS || [];
+                    const merged = new Map();
+
+                    pairs.forEach(({ id, qty }) => {
+                        const prod = catalog.find(p => String(p.id) === String(id));
+                        if (!prod) return;
+
+                        const parsedQty = parseInt(qty, 10);
+                        if (!Number.isFinite(parsedQty) || parsedQty < 1) return;
+
+                        const maxStock = Math.max(1, parseInt(prod.stock, 10) || 99);
+                        const existing = merged.get(prod.id);
+                        const finalQty = Math.min((existing ? existing.qty : 0) + parsedQty, maxStock);
+
+                        merged.set(prod.id, {
+                            id: prod.id,
+                            name: prod.name,
+                            brand: prod.brand || '',
+                            price: Number(prod.price),
+                            qty: finalQty,
+                            img: prod.image_url
+                        });
+                    });
+
+                    return Array.from(merged.values());
+                },
+
+                init() {
+                    const params = new URLSearchParams(window.location.search);
+                    const safeOrderId = this.sanitizeOrderId(params.get('id'));
+                    const compactParam = params.get('p');
+                    const encodedData = params.get('d') || params.get('order');
+
+                    let resolvedItems = [];
+                    let resolvedDate = new Date().toISOString();
+
+                    // 1. Decodificación compacta oficial (?p=1.2_7.1) con comparación normalizada String(p.id)
+                    if (compactParam && window.PRODUCTS) {
+                        try {
+                            const pairs = compactParam.split('_').slice(0, 50).map(token => {
+                                const [id, qty] = token.split('.');
+                                return { id, qty };
+                            });
+                            resolvedItems = this.resolveCatalogItems(pairs);
+                        } catch (err) {
+                            console.warn('Error decodificando parámetro compacto:', err);
+                        }
+                    }
+
+                    // 2. Soporte seguro para enlaces heredados (?d=...): extrae solo IDs/cantidades y recalcula desde catálogo
+                    if (resolvedItems.length === 0 && encodedData && window.PRODUCTS) {
+                        try {
+                            const bytes = Uint8Array.from(atob(decodeURIComponent(encodedData)), c => c.charCodeAt(0));
+                            const decodedStr = new TextDecoder().decode(bytes);
+                            const legacy = JSON.parse(decodedStr);
+                            if (legacy && Array.isArray(legacy.items)) {
+                                const pairs = legacy.items.map(i => ({ id: i.id, qty: i.qty || i.quantity }));
+                                resolvedItems = this.resolveCatalogItems(pairs);
+                                if (legacy.date) resolvedDate = legacy.date;
+                            }
+                        } catch (e) {
+                            console.warn('Parámetro de pedido heredado inválido o corrupto.');
+                        }
+                    }
+
+                    // 3. Respaldo local (solo cuando no se recibió parámetro en URL)
+                    if (resolvedItems.length === 0 && !compactParam && !encodedData && window.localStorage) {
+                        try {
+                            const lastOrderStr = localStorage.getItem('mundo_computer_last_order');
+                            if (lastOrderStr) {
+                                const lastOrder = JSON.parse(lastOrderStr);
+                                if (lastOrder && Array.isArray(lastOrder.items)) {
+                                    resolvedItems = this.resolveCatalogItems(lastOrder.items.map(i => ({ id: i.id, qty: i.qty })));
+                                    if (lastOrder.date) resolvedDate = lastOrder.date;
+                                    if (lastOrder.id && !params.get('id')) {
+                                        this.order.id = this.sanitizeOrderId(lastOrder.id);
+                                    }
+                                }
+                            }
+                            if (resolvedItems.length === 0) {
+                                const savedCart = JSON.parse(localStorage.getItem('mundo_computer_cart_v1') || '[]');
+                                if (Array.isArray(savedCart) && savedCart.length > 0) {
+                                    resolvedItems = this.resolveCatalogItems(savedCart.map(i => ({ id: i.id, qty: i.quantity })));
+                                }
+                            }
+                        } catch (e) {
+                            console.error(e);
+                        }
+                    }
+
+                    const total = resolvedItems.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+                    this.order = {
+                        id: this.order.id || safeOrderId,
+                        date: resolvedDate,
+                        total: total,
+                        items: resolvedItems
+                    };
+
+                    try {
+                        const d = new Date(this.order.date || Date.now());
+                        this.orderDateFormatted = d.toLocaleDateString('es-BO', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                    } catch (e) {
+                        this.orderDateFormatted = new Date().toLocaleDateString('es-BO');
+                    }
+
+                    this.initialized = true;
+                },
+
+                getWhatsAppUrl() {
+                    const phone = (window.SHOP_CONFIG && window.SHOP_CONFIG.whatsappPhone) || '59167735846';
+                    const totalFormatted = Number(this.order.total).toLocaleString('es-BO');
+                    const orderUrl = window.location.href;
+                    const msg = `Hola Mundo Computer 👋\nQuisiera coordinar el pago de mi pedido (${this.order.id}):\n👉 *Ver Detalle de mi Pedido:* ${orderUrl}\n💰 *Total: Bs. ${totalFormatted}*`;
+                    return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>

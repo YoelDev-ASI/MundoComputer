@@ -1,0 +1,17 @@
+{
+  "name": "Mundo Computer Web",
+  "short_name": "Mundo Computer",
+  "description": "Tienda gamer y hardware de alto rendimiento en Bolivia.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#E3E7EA",
+  "theme_color": "#373A3E",
+  "lang": "es-BO",
+  "icons": [
+    {
+      "src": "images/logo-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

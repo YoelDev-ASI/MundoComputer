@@ -1,0 +1,64 @@
+/* ==========================================================================
+   🍎 CONFIGURACIÓN DE UI: IOS (APPLE HUMAN INTERFACE GUIDELINES)
+   Archivo: css/mobile/ios-theme.css
+   ========================================================================== */
+
+/* Clases activadas bajo el selector .platform-ios */
+.platform-ios {
+    --ios-bg: #E3E7EA;
+    --ios-card: #FFFFFF;
+    --ios-separator: #E5E7EB;
+    --mobile-header-height: calc(64px + env(safe-area-inset-top));
+}
+
+.platform-ios body {
+    background-color: var(--ios-bg);
+    color: #161616;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Barra inferior desactivada */
+.platform-ios .mobile-bottom-nav {
+    display: none !important;
+}
+
+/* Tarjetas redondeadas estilo iOS */
+.platform-ios .pc-product-card {
+    border-radius: 20px;
+    background-color: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Quitar Hover Lift (Elevación) en iOS */
+.platform-ios .pc-product-card:hover,
+.platform-ios .pc-product-card:active {
+    transform: none !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Botones con esquinas redondeadas y tipografía limpia */
+.platform-ios .pc-btn-cart {
+    border-radius: 14px;
+    background-color: #F3F4F6;
+    color: #161616;
+    border: 1px solid #E5E7EB;
+    font-size: 12px;
+}
+
+.platform-ios .pc-btn-whatsapp {
+    border-radius: 14px;
+}
+
+/* Feedback táctil suave en iOS sin sobreescribir estilos inline */
+.platform-ios .ios-touch-active {
+    transform: scale(0.97);
+    transition: transform 0.15s cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Respeto estricto del notch y Dynamic Island de iPhone */
+.platform-ios header,
+.platform-ios .pc-main-header {
+    padding-top: env(safe-area-inset-top);
+}

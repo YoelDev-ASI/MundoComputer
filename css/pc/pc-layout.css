@@ -1,0 +1,310 @@
+/* ==========================================================================
+   🖥️ CONFIGURACIÓN DE UI: COMPUTADORA (PC / DESKTOP) - LAYOUT & BANNERS
+   Archivo: css/pc/pc-layout.css
+   Paleta Oficial: #161616, #393E46, #36434A, #EEEEEE
+   ========================================================================== */
+
+/* Hero Banner de Escritorio (PC) */
+.pc-hero-banner {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+}
+
+.pc-hero-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 82%;
+    opacity: 1;
+    pointer-events: none;
+    transition: transform 0.6s ease;
+}
+
+.pc-hero-overlay {
+    display: none !important;
+}
+
+/* Panel borroso con transición suave en degradé (solo escritorio) */
+.pc-hero-blur-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 62%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.48);
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+    border-right: none;
+    box-shadow: none;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+    .pc-hero-blur-panel {
+        width: 68%;
+    }
+}
+
+.pc-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+    padding: 48px;
+}
+
+.hero-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #36434A;
+    color: #FFFFFF !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 12px;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+    text-decoration: none;
+}
+
+.hero-cta-btn:hover {
+    background: #273238;
+    box-shadow: none !important;
+    color: #FFFFFF !important;
+}
+
+.hero-cta-btn:active {
+    opacity: 0.9;
+}
+
+/* Hero móvil oculto en escritorio */
+@media (min-width: 769px) {
+    .mobile-hero-banner {
+        display: none !important;
+    }
+}
+
+/* Franja de Entregas a Nivel Nacional */
+.pc-delivery-strip {
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    margin: 28px 0;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pc-delivery-strip:hover {
+    transform: translateY(-2px);
+    border-color: #CBD5E1;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.pc-delivery-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #161616;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pc-delivery-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #596273;
+    text-transform: uppercase;
+}
+
+/* Galería de Marcas Oficiales */
+.pc-brands-strip {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 20px 36px;
+    margin: 32px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.pc-brands-strip:hover,
+.pc-brands-strip:active {
+    transform: none !important;
+}
+
+.pc-brands-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+.pc-brand-item {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #596273;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+    user-select: none;
+    transform: none;
+    text-shadow: none;
+}
+
+.pc-brand-item:hover,
+.pc-brand-item:active,
+.pc-brand-item:focus {
+    color: #161616 !important;
+    transform: none !important;
+    text-shadow: none !important;
+}
+
+@media (max-width: 900px) {
+    .pc-brands-strip {
+        padding: 16px 20px;
+        margin: 24px 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .pc-brands-strip::-webkit-scrollbar {
+        display: none;
+    }
+    .pc-brands-grid {
+        justify-content: flex-start;
+        gap: 28px;
+        padding: 4px 8px;
+    }
+}
+
+
+/* ==========================================================================
+   🔔 NOTIFICACIÓN TOAST EN COMPUTADORA (PC / DESKTOP)
+   Fija exclusivamente en la esquina inferior derecha
+   ========================================================================== */
+@media (min-width: 641px) {
+    .order-total-block {
+        text-align: right !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+    }
+}
+
+.platform-pc .order-total-block {
+    text-align: right !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+/* ==========================================================================
+   🍔 MENÚ 3 BARRAS (HAMBURGUESA) EN PC
+   - Oculto en PC de escritorio (ancho normal)
+   - Aparece de forma fluida conforme se achica la pantalla (<= 768px)
+   ========================================================================== */
+@media (min-width: 769px) {
+    .header-menu-btn {
+        display: none !important;
+    }
+}
+
+.platform-pc .header-menu-btn {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .header-menu-btn,
+    .platform-pc .header-menu-btn {
+        display: flex !important;
+    }
+}
+
+/* ==========================================================================
+   📐 FOOTER GEOMÉTRICO UNIFORME: 4 COLUMNAS IGUALES (CSS GRID)
+   - Exactamente 4 columnas de igual ancho: repeat(4, 1fr)
+   - Separación horizontal uniforme y alineación superior exacta
+   - Encabezados alineados en una misma línea horizontal
+   ========================================================================== */
+.site-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 32px;
+    row-gap: 32px;
+    align-items: start;
+}
+
+.site-footer-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.site-footer-heading {
+    min-height: 24px;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    line-height: 1.25;
+}
+
+.site-footer-bottom {
+    width: 100%;
+    margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+    .site-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+        row-gap: 28px;
+    }
+
+    .site-footer-col--wide-mobile {
+        grid-column: span 2 / span 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .site-footer-col--wide-mobile .site-footer-heading {
+        justify-content: center;
+    }
+}
+
+

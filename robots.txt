@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pedido.html
+Disallow: /carrito.html
+
+Sitemap: https://mundocomputer.com/sitemap.xml
