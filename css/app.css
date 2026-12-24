@@ -257,6 +257,27 @@ textarea:focus-visible {
     }
 }
 
+/* Cabecera de categoría a ancho completo con desvanecimiento inferior (Móvil y PC) */
+.category-hero-band {
+    width: 100%;
+    background: linear-gradient(
+        to bottom,
+        #FFFFFF 0%,
+        #FFFFFF 64%,
+        rgba(255, 255, 255, 0.72) 80%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    padding-top: 20px;
+    padding-bottom: 56px;
+}
+
+@media (min-width: 768px) {
+    .category-hero-band {
+        padding-top: 28px;
+        padding-bottom: 68px;
+    }
+}
+
 /* Prevenir auto-zoom en inputs móviles */
 @media screen and (max-width: 768px) {
     input[type="text"],

@@ -44,29 +44,32 @@
     <script>window.MundoLayout.renderHeader({ liveSearch: true });</script>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 md:py-6 w-full">
+    <main id="main-content" class="flex-grow w-full">
 
-        <!-- Breadcrumbs -->
-        <nav aria-label="Ruta de navegación" class="text-xs text-gamer-plata mb-4 flex items-center gap-2">
-            <a href="index.html" class="hover:text-gamer-cyan transition-colors font-medium">Inicio</a>
-            <span aria-hidden="true">/</span>
-            <span class="text-gamer-blanco font-bold" x-text="categoryTitle">Catálogo</span>
-        </nav>
+        <!-- CABECERA DE CATEGORÍA FULL-BLEED CON DEGRADADO INFERIOR (MÓVIL Y PC) -->
+        <section class="category-hero-band" aria-label="Encabezado de categoría">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <!-- Breadcrumbs -->
+                <nav aria-label="Ruta de navegación" class="text-xs text-gamer-plata mb-3 sm:mb-4 flex items-center gap-2">
+                    <a href="index.html" class="hover:text-gamer-cyan transition-colors font-medium">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <span class="text-gamer-blanco font-bold" x-text="categoryTitle">Catálogo</span>
+                </nav>
 
-        <!-- CABECERA DE CATEGORÍA -->
-        <div class="rounded-2xl bg-gamer-carbon border border-gamer-gris p-6 sm:p-8 mb-8 shadow-sm">
-            <div class="max-w-2xl">
-                <h1 class="text-2xl sm:text-4xl font-black text-gamer-blanco uppercase tracking-tight mb-2" x-text="categoryTitle">Catálogo Oficial</h1>
-                <p class="text-xs sm:text-sm text-gamer-plata leading-relaxed" x-text="categoryDescription"></p>
+                <div class="max-w-2xl">
+                    <h1 class="text-2xl sm:text-4xl font-black text-gamer-blanco uppercase tracking-tight mb-2" x-text="categoryTitle">Catálogo Oficial</h1>
+                    <p class="text-xs sm:text-sm text-gamer-plata leading-relaxed" x-text="categoryDescription"></p>
+                </div>
             </div>
-        </div>
+        </section>
 
         <!-- LAYOUT DE CATÁLOGO: FILTROS + GRID -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 md:pb-6 w-full">
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
 
             <!-- BARRA LATERAL DE FILTROS (PC) -->
             <aside class="hidden lg:block lg:col-span-1" aria-label="Filtros del catálogo">
-                <div class="pc-filter-sidebar sticky top-36">
+                <div class="pc-filter-sidebar sticky top-6">
                     <div class="flex items-center justify-between mb-4 pb-2 border-b border-gamer-gris">
                         <span class="text-xs font-black uppercase tracking-wider text-gamer-blanco">Filtros</span>
                         <button type="button" @click="resetFilters()" class="text-[11px] text-gamer-cyan hover:underline font-semibold">Limpiar</button>
@@ -205,6 +208,7 @@
                     </button>
                 </div>
             </div>
+        </div>
         </div>
     </main>
 

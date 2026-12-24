@@ -126,42 +126,99 @@
     </section>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-2 md:py-6 w-full">
+    <main id="main-content" class="flex-grow w-full">
 
-        <!-- HERO BANNER DE ESCRITORIO (SOLO PC >= 769px) -->
-        <section class="pc-hero-banner hidden md:flex mb-8" aria-label="Destacado principal">
-            <img src="images/SetupFondo.jpg" alt="Setup gamer con periféricos de alto rendimiento"
-                class="pc-hero-bg-image" width="1177" height="550" fetchpriority="high" decoding="async">
+        <!-- HERO BANNER DE ESCRITORIO FULL-BLEED CON CARRUSEL (SOLO PC >= 769px) -->
+        <section class="pc-hero-banner hidden md:flex"
+                 aria-label="Carrusel destacado Mundo Computer Bolivia"
+                 @touchstart.passive="onHeroTouchStart($event)"
+                 @touchend.passive="onHeroTouchEnd($event)">
+
+            <!-- Pista de imágenes deslizante -->
+            <div class="pc-hero-slides-track"
+                 :style="'transform: translateX(-' + (heroSlide * 100) + '%)'"
+                 aria-hidden="true">
+                <template x-for="(slide, idx) in heroSlides" :key="'pc-' + slide.src">
+                    <div class="pc-hero-slide">
+                        <img :src="slide.src"
+                             :alt="slide.alt"
+                             class="pc-hero-bg-image"
+                             :style="'object-position: ' + (slide.pcPosition || 'center center')"
+                             :loading="idx === 0 ? 'eager' : 'lazy'"
+                             :fetchpriority="idx === 0 ? 'high' : 'auto'"
+                             decoding="async"
+                             draggable="false">
+                    </div>
+                </template>
+            </div>
 
             <div class="pc-hero-blur-panel" aria-hidden="true"></div>
 
-            <div class="pc-hero-content">
-                <div class="mb-2 sm:mb-3 flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-gamer-cyan animate-pulse" aria-hidden="true"></span>
-                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-gamer-cyan">Mundo Computer Bolivia</span>
-                </div>
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-gamer-blanco uppercase tracking-tight leading-tight sm:leading-none mb-3 sm:mb-4">
-                    Todo lo que tu <br>
-                    PC Necesita
-                </h1>
-                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg mb-5 sm:mb-6 font-medium">
-                    Hardware &amp; periféricos gamer de alto rendimiento con asesoría directa y envíos a toda Bolivia.
-                </p>
-                <div class="flex items-center gap-3">
-                    <a href="categoria.html"
-                        class="hero-cta-btn inline-flex items-center justify-center gap-2 bg-gamer-cyan hover:bg-[#273238] text-white font-black text-xs sm:text-sm uppercase tracking-wider px-6 sm:px-8 py-3.5 rounded-xl transition-colors">
-                        <span>Explorar productos</span>
-                        <svg class="w-4 h-4 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                    </a>
-                    <a href="categoria.html?cat=novedades"
-                        class="inline-flex items-center justify-center bg-gamer-carbon border border-gamer-gris hover:bg-gray-100 text-gamer-blanco font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all">
-                        Ver Novedades
-                    </a>
+            <div class="pc-hero-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="pc-hero-content">
+                    <div class="mb-2 sm:mb-3 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gamer-cyan animate-pulse" aria-hidden="true"></span>
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-gamer-cyan">Mundo Computer Bolivia</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-gamer-blanco uppercase tracking-tight leading-tight sm:leading-none mb-3 sm:mb-4">
+                        Todo lo que tu <br>
+                        PC Necesita
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg mb-5 sm:mb-6 font-medium">
+                        Hardware &amp; periféricos gamer de alto rendimiento con asesoría directa y envíos a toda Bolivia.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="categoria.html"
+                            class="hero-cta-btn inline-flex items-center justify-center gap-2 bg-gamer-cyan hover:bg-[#273238] text-white font-black text-xs sm:text-sm uppercase tracking-wider px-6 sm:px-8 py-3.5 rounded-xl transition-colors">
+                            <span>Explorar productos</span>
+                            <svg class="w-4 h-4 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                        <a href="categoria.html?cat=novedades"
+                            class="inline-flex items-center justify-center bg-gamer-carbon border border-gamer-gris hover:bg-gray-100 text-gamer-blanco font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all">
+                            Ver Novedades
+                        </a>
+                    </div>
                 </div>
             </div>
+
+            <!-- Botón Anterior (PC) -->
+            <button type="button"
+                    @click.stop="prevHeroSlide()"
+                    aria-label="Imagen anterior"
+                    class="pc-hero-nav-btn pc-hero-nav-btn--prev">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+
+            <!-- Botón Siguiente (PC) -->
+            <button type="button"
+                    @click.stop="nextHeroSlide()"
+                    aria-label="Imagen siguiente"
+                    class="pc-hero-nav-btn pc-hero-nav-btn--next">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <!-- Indicadores (Puntos de navegación del carrusel PC) -->
+            <div class="pc-hero-dots" role="tablist" aria-label="Seleccionar imagen del carrusel">
+                <template x-for="(slide, idx) in heroSlides" :key="'pc-dot-' + idx">
+                    <button type="button"
+                            role="tab"
+                            :aria-selected="(heroSlide === idx).toString()"
+                            :aria-label="'Ver imagen ' + (idx + 1)"
+                            @click.stop="goToHeroSlide(idx)"
+                            class="h-2 rounded-full transition-all duration-300"
+                            :class="heroSlide === idx ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'">
+                    </button>
+                </template>
+            </div>
         </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-2 md:pb-6 w-full">
 
         <!-- VITRINA DE MARCAS ALIADAS -->
         <div class="pc-brands-strip" aria-label="Marcas disponibles">
@@ -263,20 +320,17 @@
                 <a href="categoria.html?cat=accessories" class="text-xs font-bold uppercase tracking-wider text-gamer-cyan hover:underline whitespace-nowrap">Ver todo &rarr;</a>
             </div>
 
-            <!-- Banner Destacado de Setup (En móvil: solo imagen natural; en PC: banner completo) -->
-            <div class="setup-feature-banner rounded-2xl overflow-hidden mb-6 border border-gamer-gris relative md:h-64 flex items-center shadow-sm">
+            <!-- Banner Destacado de Setup (En móvil: solo imagen natural; en PC: imagen limpia con botón CTA) -->
+            <div class="setup-feature-banner rounded-2xl overflow-hidden mb-6 border border-gamer-gris relative md:h-64 flex items-end shadow-sm">
                 <a href="categoria.html?cat=accessories" class="block w-full md:hidden" aria-label="Explorar Accesorios de Setup">
                     <img src="images/banners/setup_accessories.jpg" alt="Accesorios e iluminación para setup gamer"
                         class="w-full h-auto block object-cover" loading="lazy" decoding="async" width="1000" height="558">
                 </a>
                 <img src="images/banners/setup_accessories.jpg" alt="Accesorios e iluminación para setup gamer"
                     class="hidden md:block absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1000" height="558">
-                <div class="setup-banner-overlay hidden md:block absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent" aria-hidden="true"></div>
-                <div class="setup-banner-content hidden md:block relative z-10 p-6 sm:p-10 max-w-lg">
-                    <h3 class="text-2xl sm:text-3xl font-black text-gamer-blanco uppercase tracking-tight mb-2">Personaliza tu Espacio</h3>
-                    <p class="text-xs text-gamer-plata mb-4">Descubre accesorios decorativos, iluminación ambiental y complementos diseñados para elevar la estética de tu escritorio.</p>
+                <div class="setup-banner-content hidden md:block relative z-10 p-6 sm:p-8">
                     <a href="categoria.html?cat=accessories"
-                        class="inline-block bg-gamer-cyan hover:bg-[#273238] text-white font-black text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl transition-colors">
+                        class="inline-block bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] font-black text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition-colors">
                         Explorar Accesorios
                     </a>
                 </div>
@@ -310,6 +364,7 @@
                 </template>
             </div>
         </section>
+        </div>
     </main>
 
     <div id="site-footer"></div>
@@ -334,11 +389,11 @@
                 addedId: null,
                 _feedbackTimer: null,
 
-                // Carrusel Hero Móvil (3 imágenes)
+                // Carrusel Hero (Móvil y PC - 3 imágenes)
                 heroSlides: [
-                    { src: 'images/SetupFondo.jpg', alt: 'Setup gamer con periféricos de alto rendimiento' },
-                    { src: 'images/banners/setupspace.png', alt: 'Espacio de escritorio y setup gamer moderno' },
-                    { src: 'images/banners/perifericos.jpg', alt: 'Periféricos gaming de precisión' }
+                    { src: 'images/SetupFondo.jpg', alt: 'Setup gamer con periféricos de alto rendimiento', pcPosition: 'center 82%' },
+                    { src: 'images/banners/setupspace.png', alt: 'Espacio de escritorio y setup gamer moderno', pcPosition: 'center center' },
+                    { src: 'images/banners/perifericos.jpg', alt: 'Periféricos gaming de precisión', pcPosition: 'center center' }
                 ],
                 heroSlide: 0,
                 heroAutoplayPaused: false,
