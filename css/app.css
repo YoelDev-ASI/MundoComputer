@@ -5,14 +5,14 @@
    ========================================================================== */
 
 /* 1. Módulos de UI para PC (Desktop) */
-@import url('./pc/pc-header.css');
-@import url('./pc/pc-layout.css');
-@import url('./pc/pc-catalog.css');
+@import url('./pc/pc-header.css?v=20261224');
+@import url('./pc/pc-layout.css?v=20261224');
+@import url('./pc/pc-catalog.css?v=20261224');
 
 /* 2. Módulos de UI para Dispositivos Móviles (Android & iOS) */
-@import url('./mobile/mobile-base.css');
-@import url('./mobile/android-theme.css');
-@import url('./mobile/ios-theme.css');
+@import url('./mobile/mobile-base.css?v=20261224');
+@import url('./mobile/android-theme.css?v=20261224');
+@import url('./mobile/ios-theme.css?v=20261224');
 
 :root {
     /* Tokens Semánticos */
