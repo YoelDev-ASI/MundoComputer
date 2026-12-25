@@ -6,7 +6,7 @@
 
 /* 1. Módulos de UI para PC (Desktop) */
 @import url('./pc/pc-header.css?v=20261224');
-@import url('./pc/pc-layout.css?v=20261224');
+@import url('./pc/pc-layout.css?v=20261224b');
 @import url('./pc/pc-catalog.css?v=20261224');
 
 /* 2. Módulos de UI para Dispositivos Móviles (Android & iOS) */
