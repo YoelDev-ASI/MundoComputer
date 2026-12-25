@@ -82,13 +82,13 @@
     }
 
     .pc-product-card {
-        padding: 10px !important;
-        border-radius: 14px !important;
-        background-color: #FFFFFF !important;
-        border: 1px solid #E5E7EB !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
+        border: none !important;
         touch-action: manipulation !important;
         -webkit-tap-highlight-color: transparent !important;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+        box-shadow: none !important;
     }
 
     /* Desactivar Hover Lift (Elevación / Flotación) en móviles */
@@ -100,10 +100,11 @@
 
     .pc-product-image-wrap {
         aspect-ratio: 16 / 11 !important;
-        border-radius: 10px !important;
+        border-radius: 12px !important;
         margin-bottom: 8px !important;
-        background-color: #F8F9FA !important;
-        border: 1px solid #F0F2F5 !important;
+        background-color: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
     }
 
     .mc-discount-badge {
@@ -111,7 +112,7 @@
         right: 0;
         min-width: 34px;
         padding: 9px 6px 5px;
-        border-radius: 0 14px 6px 6px;
+        border-radius: 0 12px 6px 6px;
         box-shadow: none;
     }
 
@@ -196,8 +197,9 @@
 .platform-ios .pc-product-card {
     touch-action: manipulation !important;
     -webkit-tap-highlight-color: transparent !important;
-    background-color: #FFFFFF !important;
-    border: 1px solid #E5E7EB !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 /* Desactivar Hover Lift (Elevación) exclusivamente en Android e iOS */

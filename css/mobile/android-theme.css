@@ -56,12 +56,12 @@
     transform: scale(0.92);
 }
 
-/* Tarjetas elevadas estilo Material */
+/* Tarjetas limpias sin caja blanca exterior en Android */
 .platform-android .pc-product-card {
-    border-radius: 12px;
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-radius: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 /* Quitar Hover Lift (Elevación) en Android */
