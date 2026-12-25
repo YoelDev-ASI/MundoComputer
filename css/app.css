@@ -263,25 +263,25 @@ textarea:focus-visible {
     background: linear-gradient(
         to bottom,
         #FFFFFF 0%,
-        #FFFFFF 64%,
-        rgba(255, 255, 255, 0.72) 80%,
+        #FFFFFF 62%,
+        rgba(255, 255, 255, 0.72) 82%,
         rgba(255, 255, 255, 0) 100%
     );
     padding-top: 20px;
-    padding-bottom: 56px;
+    padding-bottom: 36px;
 }
 
 @media (min-width: 768px) {
     .category-hero-band {
         padding-top: 28px;
-        padding-bottom: 68px;
+        padding-bottom: 64px;
     }
 }
 
-/* Prevenir auto-zoom en inputs móviles */
+/* Prevenir auto-zoom en inputs móviles (sin agrandar el selector de ordenamiento del catálogo) */
 @media screen and (max-width: 768px) {
     input[type="text"],
-    select {
+    select:not(.catalog-sort-select) {
         font-size: 16px !important;
     }
 }
