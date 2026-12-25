@@ -10,7 +10,7 @@
     width: 100%;
     border-radius: 0;
     overflow: hidden;
-    background: #E3E7EA url('../../images/SetupFondo.jpg') center 82% / cover no-repeat;
+    background: var(--bg-canvas) url('../../images/SetupFondo.jpg') center 82% / cover no-repeat;
     border: none;
     border-bottom: 1px solid #E5E7EB;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);

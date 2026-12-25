@@ -5,7 +5,7 @@
 
 /* Clases activadas bajo el selector .platform-ios */
 .platform-ios {
-    --ios-bg: #E3E7EA;
+    --ios-bg: var(--bg-canvas);
     --ios-card: #FFFFFF;
     --ios-separator: #E5E7EB;
     --mobile-header-height: calc(64px + env(safe-area-inset-top));

@@ -1,6 +1,6 @@
 /* ==========================================================================
    MUNDO COMPUTER WEB - HOJA DE ESTILOS PRINCIPAL
-   Tema Claro Oficial: #E3E7EA (Fondo), #FFFFFF (Superficies),
+   Tema Claro Oficial: #F4F8FB (Fondo), #FFFFFF (Superficies),
    #161616 (Texto), #36434A (Acento), #FFC812 (CTA)
    ========================================================================== */
 
@@ -16,7 +16,7 @@
 
 :root {
     /* Tokens Semánticos */
-    --bg-canvas: #E3E7EA;
+    --bg-canvas: #F4F8FB;
     --bg-surface: #FFFFFF;
     --bg-surface-muted: #F8F9FA;
     --border-subtle: #E5E7EB;
@@ -126,13 +126,13 @@ textarea:focus-visible {
 }
 
 ::-webkit-scrollbar-track {
-    background: #E3E7EA;
+    background: var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
     background: #CBD5E1;
     border-radius: 9999px;
-    border: 3px solid #E3E7EA;
+    border: 3px solid var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -146,7 +146,7 @@ textarea:focus-visible {
 @supports not selector(::-webkit-scrollbar) {
     html {
         scrollbar-width: thin;
-        scrollbar-color: #CBD5E1 #E3E7EA;
+        scrollbar-color: #CBD5E1 var(--bg-canvas);
     }
 }
 

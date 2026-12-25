@@ -10,7 +10,7 @@ if (typeof tailwind !== 'undefined') {
             extend: {
                 colors: {
                     gamer: {
-                        negro: '#f4f8fbff',       // Fondo general claro (Cloud Gray)
+                        negro: '#F4F8FB',       // Fondo general claro
                         carbon: '#FFFFFF',      // Superficies y tarjetas blancas
                         gris: '#E5E7EB',        // Bordes y divisores sutiles
                         plata: '#596273',       // Texto secundario de alta legibilidad

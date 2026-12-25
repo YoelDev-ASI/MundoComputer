@@ -13,7 +13,7 @@
 
 .platform-android body {
     font-family: 'Roboto', 'Outfit', sans-serif;
-    background-color: #E3E7EA;
+    background-color: var(--bg-canvas);
     color: #161616;
 }
 
