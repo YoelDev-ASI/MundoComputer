@@ -38,8 +38,7 @@
         }
 
         .ticket-total-card {
-            background: linear-gradient(135deg, #2B2E33 0%, #373A3E 100%);
-            border-top: 3px solid #FFC812;
+            background-color: #373A3E;
         }
 
         .tabular-nums {
@@ -145,9 +144,6 @@
             <!-- TARJETA DEL TICKET DIGITAL PREMIUM -->
             <article x-show="initialized && order.items.length > 0" x-cloak class="print-card ticket-card bg-white border border-slate-200/90 rounded-3xl overflow-hidden">
 
-                <!-- Banda de acento superior -->
-                <div class="no-print h-1.5 w-full bg-[#FFC812]"></div>
-
                 <!-- Encabezado Oscuro Profesional -->
                 <header class="ticket-header-band text-white px-6 py-6 sm:px-9 sm:py-7">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
@@ -189,7 +185,7 @@
                 <div class="px-6 py-6 sm:px-9 sm:py-7">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-1.5 h-5 bg-[#FFC812] rounded-full" aria-hidden="true"></span>
+                            <span class="w-1.5 h-5 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
                             <h2 class="text-xs uppercase font-extrabold tracking-widest text-gamer-blanco print-text-dark">Detalle de los Productos</h2>
                         </div>
                         <span class="text-[11px] font-bold text-gamer-plata bg-slate-100 border border-slate-200/80 px-2.5 py-1 rounded-full"
@@ -230,7 +226,7 @@
                                             </div>
                                         </td>
                                         <td class="py-4 px-2 text-center whitespace-nowrap">
-                                            <span class="inline-flex items-center justify-center min-w-[30px] h-7 px-2 rounded-lg bg-slate-100 text-gamer-blanco font-extrabold text-xs tabular-nums" x-text="'×' + item.qty"></span>
+                                            <span class="inline-flex items-center justify-center min-w-[30px] h-7 px-2 rounded-lg bg-slate-100 text-gamer-blanco font-extrabold text-xs tabular-nums" x-text="item.qty"></span>
                                         </td>
                                         <td class="py-4 px-3 text-right text-gamer-plata print-text-dark whitespace-nowrap tabular-nums font-medium" x-text="'Bs. ' + Number(item.price).toLocaleString('es-BO')"></td>
                                         <td class="py-4 pl-3 pr-2 text-right font-black text-gamer-blanco print-text-dark whitespace-nowrap tabular-nums" x-text="'Bs. ' + (item.price * item.qty).toLocaleString('es-BO')"></td>
@@ -268,12 +264,12 @@
                         </p>
                     </div>
 
-                    <!-- Tarjeta Destacada del Total -->
-                    <div class="ticket-total-card rounded-2xl px-6 py-5 text-center sm:text-right min-w-[220px] flex flex-col justify-center shadow-md">
-                        <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#FFC812] print-text-muted mb-1">Total a Pagar</span>
-                        <div class="text-3xl sm:text-4xl font-black text-white print-text-dark tracking-tight tabular-nums leading-none"
+                    <!-- Tarjeta Simétrica y Equilibrada del Total -->
+                    <div class="ticket-total-card rounded-2xl px-8 py-4 text-center flex flex-col items-center justify-center shrink-0">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/70 print-text-muted mb-1">Total a Pagar</span>
+                        <div class="text-3xl font-black text-white print-text-dark tracking-tight tabular-nums leading-tight"
                              x-text="'Bs. ' + Number(order.total).toLocaleString('es-BO')"></div>
-                        <span class="text-[11px] text-white/60 print-text-muted mt-1.5">Moneda Nacional · Bolivia</span>
+                        <span class="text-[11px] text-white/60 print-text-muted mt-0.5">Bolivianos (Bs.)</span>
                     </div>
                 </div>
 
