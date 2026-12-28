@@ -29,25 +29,53 @@
     <link rel="stylesheet" href="css/app.css?v=20261224">
 
     <style>
+        .ticket-card {
+            box-shadow: 0 18px 42px -12px rgba(22, 22, 22, 0.12), 0 4px 12px rgba(22, 22, 22, 0.04);
+        }
+
+        .ticket-header-band {
+            background: linear-gradient(135deg, #2D3035 0%, #373A3E 60%, #40454B 100%);
+        }
+
+        .ticket-total-card {
+            background: linear-gradient(135deg, #2B2E33 0%, #373A3E 100%);
+            border-top: 3px solid #FFC812;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
         @media print {
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
+                padding: 0 !important;
             }
             .no-print {
                 display: none !important;
             }
             .print-card {
-                border: 1px solid #e2e8f0 !important;
+                border: 1px solid #cbd5e1 !important;
                 background: #ffffff !important;
                 box-shadow: none !important;
                 color: #0f172a !important;
+            }
+            .ticket-header-band,
+            .ticket-total-card {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border-bottom: 1px solid #cbd5e1 !important;
+                border-top: none !important;
+            }
+            .ticket-total-card {
+                border: 1px solid #cbd5e1 !important;
             }
             .print-text-dark {
                 color: #0f172a !important;
             }
             .print-text-muted {
-                color: #64748b !important;
+                color: #475569 !important;
             }
             .print-border {
                 border-color: #cbd5e1 !important;
@@ -61,139 +89,206 @@
     </style>
 </head>
 
-<body class="bg-gamer-negro text-gamer-blanco min-h-screen py-8 px-4 sm:px-6 lg:px-8 flex flex-col justify-between" x-data="orderView()">
+<body class="bg-gamer-negro text-gamer-blanco min-h-screen flex flex-col justify-between px-4 sm:px-6 lg:px-8" x-data="orderView()">
 
-    <main id="main-content" class="max-w-3xl mx-auto w-full">
+    <!-- Contenedor centrado vertical y horizontalmente -->
+    <main id="main-content" class="flex-1 flex flex-col items-center justify-center py-8 sm:py-10 w-full">
+        <div class="max-w-3xl w-full mx-auto">
 
-        <!-- Barra de Acciones Superior (Oculta al Imprimir) -->
-        <div class="no-print flex flex-wrap items-center justify-between mb-6 gap-3">
-            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-gamer-blanco hover:text-gamer-cyan transition-colors bg-white hover:bg-gray-100 border border-gamer-gris px-4 py-2 rounded-xl shadow-sm">
-                <span>&larr; Ir a la Tienda</span>
-            </a>
-            <div class="flex items-center gap-2" x-show="order.items.length > 0" x-cloak>
-                <a :href="getWhatsAppUrl()" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gamer-cyan hover:bg-[#273238] px-4 py-2 rounded-xl transition-colors shadow-sm">
-                    <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 text-xs font-bold text-gamer-blanco bg-white hover:bg-gray-100 border border-gamer-gris px-4 py-2 rounded-xl transition-all shadow-sm">
-                    <svg class="w-4 h-4 text-gamer-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            <!-- Barra de Acciones Superior (Oculta al Imprimir) -->
+            <div class="no-print flex flex-wrap items-center justify-between mb-5 gap-3">
+                <a href="index.html"
+                   class="inline-flex items-center gap-2 text-xs font-bold text-gamer-blanco hover:text-gamer-cyan bg-white hover:bg-slate-50 border border-slate-200/90 px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
-                    <span>Guardar PDF</span>
-                </button>
-            </div>
-        </div>
+                    <span>Ir a la Tienda</span>
+                </a>
 
-        <!-- ESTADO VACÍO / ENLACE INVÁLIDO -->
-        <div x-show="initialized && order.items.length === 0" x-cloak class="bg-gamer-carbon border border-gamer-gris rounded-3xl p-8 sm:p-12 text-center shadow-sm">
-            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gamer-negro flex items-center justify-center text-gamer-plata">
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-            </div>
-            <h1 class="text-xl sm:text-2xl font-black text-gamer-blanco mb-2">No se encontraron productos en este pedido</h1>
-            <p class="text-xs sm:text-sm text-gamer-plata max-w-md mx-auto mb-6">
-                El enlace del ticket está incompleto o tu carrito se encuentra vacío. Agrega productos desde el catálogo para generar un nuevo comprobante.
-            </p>
-            <a href="categoria.html" class="inline-block bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] font-black text-xs uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">
-                Explorar Catálogo
-            </a>
-        </div>
-
-        <!-- TARJETA DEL TICKET DIGITAL -->
-        <div x-show="initialized && order.items.length > 0" x-cloak class="print-card bg-gamer-carbon border border-gamer-gris rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
-
-            <!-- Encabezado del Ticket -->
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-gamer-gris print-border">
-                <div class="flex items-center gap-3.5">
-                    <img src="images/logo-dark.svg" alt="Mundo Computer" class="w-12 h-12 object-contain rounded-xl" width="48" height="48">
-                    <div>
-                        <h1 class="text-xl sm:text-2xl font-black text-gamer-blanco print-text-dark tracking-tight">MUNDO COMPUTER</h1>
-                        <p class="text-xs text-gamer-plata print-text-muted">Hardware &amp; Periféricos Gamer Bolivia</p>
-                    </div>
-                </div>
-
-                <div class="text-left sm:text-right">
-                    <div class="text-xs font-bold uppercase tracking-wider text-gamer-cyan print-text-dark mb-1">
-                        Resumen de Pedido
-                    </div>
-                    <div class="text-sm font-black text-gamer-blanco print-text-dark">
-                        N° de Pedido: <span class="text-gamer-cyan" x-text="order.id"></span>
-                    </div>
-                    <div class="text-xs text-gamer-plata print-text-muted mt-0.5" x-text="orderDateFormatted"></div>
+                <div class="flex flex-wrap items-center gap-2.5" x-show="order.items.length > 0" x-cloak>
+                    <a :href="getWhatsAppUrl()"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 text-xs font-extrabold text-white bg-[#25D366] hover:bg-[#1EBE5D] px-4 py-2.5 rounded-xl transition-colors shadow-sm">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M23.5 8.5A10.45 10.45 0 0 0 16.05 5.4c-5.8 0-10.52 4.72-10.52 10.52 0 1.85.48 3.66 1.4 5.26L5.4 26.6l5.55-1.45a10.48 10.48 0 0 0 5.1 1.3h.01c5.8 0 10.52-4.72 10.52-10.52a10.45 10.45 0 0 0-3.08-7.43zm-7.45 16.17h-.01a8.7 8.7 0 0 1-4.44-1.22l-.32-.19-3.3.86.88-3.22-.21-.33a8.7 8.7 0 0 1-1.34-4.65c0-4.82 3.92-8.74 8.75-8.74a8.7 8.7 0 0 1 6.18 2.56 8.68 8.68 0 0 1 2.56 6.19c0 4.82-3.93 8.74-8.75 8.74zm4.8-6.55c-.26-.13-1.56-.77-1.8-.86-.24-.09-.42-.13-.59.13-.18.26-.68.86-.83 1.03-.15.18-.31.2-.57.07-.26-.13-1.11-.41-2.12-1.31-.78-.7-1.31-1.56-1.46-1.82-.15-.26-.02-.4.11-.53.12-.12.26-.31.4-.46.13-.15.18-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.43-.81-1.95-.21-.51-.43-.44-.59-.45h-.51c-.18 0-.46.07-.7.33-.24.26-.92.9-.92 2.19s.94 2.54 1.07 2.72c.13.18 1.85 2.83 4.49 3.97.63.27 1.12.43 1.5.55.63.2 1.2.17 1.65.1.5-.07 1.56-.64 1.78-1.25.22-.62.22-1.14.15-1.25-.06-.11-.24-.18-.5-.31z"/>
+                        </svg>
+                        <span>Enviar por WhatsApp</span>
+                    </a>
+                    <button type="button"
+                            onclick="window.print()"
+                            class="inline-flex items-center gap-2 text-xs font-bold text-gamer-blanco bg-white hover:bg-slate-50 border border-slate-200/90 px-4 py-2.5 rounded-xl transition-all shadow-sm">
+                        <svg class="w-4 h-4 text-gamer-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span>Guardar PDF</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Tabla de Productos Cotizados -->
-            <div class="py-6">
-                <h2 class="text-xs uppercase font-extrabold tracking-widest text-gamer-cyan print-text-dark mb-4">Detalle de los Productos</h2>
+            <!-- ESTADO VACÍO / ENLACE INVÁLIDO -->
+            <div x-show="initialized && order.items.length === 0" x-cloak class="ticket-card bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-12 text-center">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gamer-negro flex items-center justify-center text-gamer-cyan">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-black text-gamer-blanco mb-2">No se encontraron productos en este pedido</h1>
+                <p class="text-xs sm:text-sm text-gamer-plata max-w-md mx-auto mb-6 leading-relaxed">
+                    El enlace del ticket está incompleto o tu carrito se encuentra vacío. Agrega productos desde el catálogo para generar un nuevo comprobante.
+                </p>
+                <a href="categoria.html" class="inline-block bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] font-black text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl transition-colors">
+                    Explorar Catálogo
+                </a>
+            </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full min-w-[500px] sm:min-w-0 text-left border-collapse table-fixed">
-                        <thead>
-                            <tr class="border-b border-gamer-gris print-border text-[11px] uppercase tracking-wider text-gamer-plata print-text-muted">
-                                <th scope="col" class="pb-3 font-bold w-[46%]">Producto</th>
-                                <th scope="col" class="pb-3 font-bold text-center w-[18%] whitespace-nowrap px-2">Cant.</th>
-                                <th scope="col" class="pb-3 font-bold text-right w-[18%] whitespace-nowrap px-3">Precio Unit.</th>
-                                <th scope="col" class="pb-3 font-bold text-right w-[18%] whitespace-nowrap pl-3 pr-1">Subtotal</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gamer-gris/40 print-border text-xs sm:text-sm">
-                            <template x-for="item in order.items" :key="item.id">
-                                <tr>
-                                    <td class="py-3.5 pr-3">
-                                        <div class="flex items-center gap-3">
-                                            <template x-if="item.img">
-                                                <img :src="item.img" :alt="item.name" class="w-10 h-10 object-cover rounded-lg bg-[#F8F9FA] border border-gamer-gris flex-shrink-0" loading="lazy" onerror="window.handleImgError(this)">
-                                            </template>
-                                            <div class="min-w-0">
-                                                <div class="font-bold text-gamer-blanco print-text-dark" x-text="item.name"></div>
-                                                <div class="text-[11px] text-gamer-plata" x-text="'Código: MCW-' + item.id"></div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="py-3.5 text-center font-bold text-gamer-blanco print-text-dark whitespace-nowrap px-2" x-text="item.qty"></td>
-                                    <td class="py-3.5 text-right text-gamer-plata print-text-dark whitespace-nowrap px-3" x-text="'Bs. ' + Number(item.price).toLocaleString('es-BO')"></td>
-                                    <td class="py-3.5 text-right font-black text-gamer-cyan print-text-dark whitespace-nowrap pl-3 pr-1" x-text="'Bs. ' + (item.price * item.qty).toLocaleString('es-BO')"></td>
+            <!-- TARJETA DEL TICKET DIGITAL PREMIUM -->
+            <article x-show="initialized && order.items.length > 0" x-cloak class="print-card ticket-card bg-white border border-slate-200/90 rounded-3xl overflow-hidden">
+
+                <!-- Banda de acento superior -->
+                <div class="no-print h-1.5 w-full bg-[#FFC812]"></div>
+
+                <!-- Encabezado Oscuro Profesional -->
+                <header class="ticket-header-band text-white px-6 py-6 sm:px-9 sm:py-7">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center p-1.5 flex-shrink-0">
+                                <img src="images/logo.svg" alt="Mundo Computer" class="w-full h-full object-contain" width="40" height="40">
+                            </div>
+                            <div>
+                                <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white print-text-dark leading-none">MUNDO COMPUTER</h1>
+                                <p class="text-xs text-white/70 print-text-muted mt-1">Hardware &amp; Periféricos Gamer Bolivia</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full sm:w-auto flex flex-col items-start sm:items-end gap-1.5 pt-4 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest bg-[#FFC812] text-[#161616] px-2.5 py-1 rounded-full">
+                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                <span>Resumen de Pedido</span>
+                            </span>
+
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="text-xs text-white/75 print-text-muted font-medium">N° de Pedido:</span>
+                                <span class="text-sm sm:text-base font-black tracking-wider text-white print-text-dark tabular-nums" x-text="order.id"></span>
+                                <button type="button"
+                                        @click="copyOrderId()"
+                                        class="no-print text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white/90 transition-colors"
+                                        :aria-label="'Copiar código ' + order.id"
+                                        x-text="copied ? '✓ Copiado' : 'Copiar'">
+                                </button>
+                            </div>
+
+                            <div class="text-[11px] text-white/65 print-text-muted" x-text="orderDateFormatted"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Detalle de Productos -->
+                <div class="px-6 py-6 sm:px-9 sm:py-7">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-5 bg-[#FFC812] rounded-full" aria-hidden="true"></span>
+                            <h2 class="text-xs uppercase font-extrabold tracking-widest text-gamer-blanco print-text-dark">Detalle de los Productos</h2>
+                        </div>
+                        <span class="text-[11px] font-bold text-gamer-plata bg-slate-100 border border-slate-200/80 px-2.5 py-1 rounded-full"
+                              x-text="totalUnits + (totalUnits === 1 ? ' unidad' : ' unidades')"></span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[480px] sm:min-w-0 text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 print-text-muted">
+                                    <th scope="col" class="py-2.5 pl-3.5 pr-3 font-bold rounded-l-xl w-[48%]">Producto</th>
+                                    <th scope="col" class="py-2.5 px-2 font-bold text-center w-[14%]">Cant.</th>
+                                    <th scope="col" class="py-2.5 px-3 font-bold text-right w-[19%]">Precio Unit.</th>
+                                    <th scope="col" class="py-2.5 pl-3 pr-3.5 font-bold text-right rounded-r-xl w-[19%]">Subtotal</th>
                                 </tr>
-                            </template>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Resumen de Costos y Total -->
-            <div class="pt-6 border-t border-gamer-gris print-border flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div class="text-xs text-gamer-plata print-text-muted space-y-1.5 text-center sm:text-left w-full sm:w-auto bg-[#F8F9FA] sm:bg-transparent p-3 sm:p-0 rounded-2xl sm:rounded-none border border-gamer-gris sm:border-0">
-                    <p class="flex items-center justify-center sm:justify-start gap-1.5 font-medium">
-                        <span class="text-gamer-cyan font-bold" aria-hidden="true">✓</span> <strong>Envíos:</strong> A coordinar con el cliente (todo Bolivia).
-                    </p>
-                    <p class="flex items-center justify-center sm:justify-start gap-1.5 font-medium">
-                        <span class="text-gamer-cyan font-bold" aria-hidden="true">✓</span> <strong>Método de Pago:</strong> QR Simple / Transferencia Bancaria.
-                    </p>
-                    <p class="text-[11px] text-gamer-plata pt-1">
-                        Precios verificados automáticamente con el catálogo oficial vigente.
-                    </p>
-                </div>
-
-                <div class="order-total-block w-full max-w-sm sm:max-w-none sm:w-auto mx-auto sm:mx-0 bg-[#F8F9FA] border border-gamer-gris print-border rounded-2xl p-5 text-center sm:text-right flex flex-col items-center sm:items-end justify-center shadow-sm">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gamer-plata mb-0.5">Total Referencial</span>
-                    <div class="text-3xl sm:text-4xl font-black text-gamer-cyan print-text-dark tracking-tight">
-                        <span x-text="'Bs. ' + Number(order.total).toLocaleString('es-BO')"></span>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 print-border text-xs sm:text-sm">
+                                <template x-for="item in order.items" :key="item.id">
+                                    <tr class="hover:bg-slate-50/70 transition-colors">
+                                        <td class="py-4 pl-2 pr-3">
+                                            <div class="flex items-center gap-3.5">
+                                                <template x-if="item.img">
+                                                    <img :src="item.img"
+                                                         :alt="item.name"
+                                                         class="w-12 h-12 object-cover rounded-xl bg-[#F8F9FA] border border-slate-200 flex-shrink-0"
+                                                         loading="lazy"
+                                                         onerror="window.handleImgError(this)">
+                                                </template>
+                                                <div class="min-w-0">
+                                                    <div class="font-bold text-gamer-blanco print-text-dark leading-snug" x-text="item.name"></div>
+                                                    <div class="flex items-center gap-2 mt-1">
+                                                        <span class="text-[10px] font-bold uppercase tracking-wider text-gamer-plata bg-slate-100 px-2 py-0.5 rounded-md" x-text="'MCW-' + item.id"></span>
+                                                        <template x-if="item.brand">
+                                                            <span class="text-[11px] text-gamer-plata font-medium" x-text="item.brand"></span>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-2 text-center whitespace-nowrap">
+                                            <span class="inline-flex items-center justify-center min-w-[30px] h-7 px-2 rounded-lg bg-slate-100 text-gamer-blanco font-extrabold text-xs tabular-nums" x-text="'×' + item.qty"></span>
+                                        </td>
+                                        <td class="py-4 px-3 text-right text-gamer-plata print-text-dark whitespace-nowrap tabular-nums font-medium" x-text="'Bs. ' + Number(item.price).toLocaleString('es-BO')"></td>
+                                        <td class="py-4 pl-3 pr-2 text-right font-black text-gamer-blanco print-text-dark whitespace-nowrap tabular-nums" x-text="'Bs. ' + (item.price * item.qty).toLocaleString('es-BO')"></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            </div>
 
-            <!-- Pie del Ticket -->
-            <div class="mt-8 pt-6 border-t border-gamer-gris print-border bg-[#F8F9FA] -mx-6 -mb-6 sm:-mx-10 sm:-mb-10 p-6 sm:p-8 rounded-b-3xl">
-                <div class="text-xs text-gamer-plata print-text-muted text-center">
-                    <p class="font-bold text-gamer-blanco print-text-dark mb-1">Mundo Computer Bolivia</p>
-                    <p>Atención y consultas: +591 67735846 | Lunes a Sábado de 09:00 a 19:30</p>
+                <!-- Separador tipo recibo digital -->
+                <div class="mx-6 sm:mx-9 border-t-2 border-dashed border-slate-200 print-border"></div>
+
+                <!-- Resumen de Condiciones y Total Destacado -->
+                <div class="px-6 py-6 sm:px-9 sm:py-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
+                    <div class="text-xs text-gamer-plata print-text-muted space-y-2.5 flex-1">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">
+                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </span>
+                            <p><strong class="text-gamer-blanco print-text-dark">Envíos:</strong> A coordinar con el cliente a los 9 departamentos de Bolivia.</p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">
+                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </span>
+                            <p><strong class="text-gamer-blanco print-text-dark">Método de Pago:</strong> QR Simple Interbancario o Transferencia Bancaria.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-500 pt-1 pl-7">
+                            Precios verificados automáticamente con el catálogo oficial vigente.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta Destacada del Total -->
+                    <div class="ticket-total-card rounded-2xl px-6 py-5 text-center sm:text-right min-w-[220px] flex flex-col justify-center shadow-md">
+                        <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#FFC812] print-text-muted mb-1">Total a Pagar</span>
+                        <div class="text-3xl sm:text-4xl font-black text-white print-text-dark tracking-tight tabular-nums leading-none"
+                             x-text="'Bs. ' + Number(order.total).toLocaleString('es-BO')"></div>
+                        <span class="text-[11px] text-white/60 print-text-muted mt-1.5">Moneda Nacional · Bolivia</span>
+                    </div>
                 </div>
-            </div>
+
+                <!-- Pie del Ticket -->
+                <div class="bg-[#F8FAFC] border-t border-slate-200/80 print-border px-6 py-4 sm:px-9">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-gamer-plata print-text-muted text-center sm:text-left">
+                        <span class="font-bold text-gamer-blanco print-text-dark">Mundo Computer Bolivia</span>
+                        <span>Atención y consultas: <strong class="text-gamer-blanco print-text-dark">+591 67735846</strong> · Lunes a Sábado de 09:00 a 19:30</span>
+                    </div>
+                </div>
+            </article>
         </div>
     </main>
 
-    <footer class="no-print text-center text-xs text-gamer-plata py-6 mt-16 sm:mt-24 pb-12">
+    <footer class="no-print text-center text-xs text-gamer-plata py-5">
         <p>&copy; 2026 Mundo Computer Web. Todos los derechos reservados. Hardware &amp; Gaming Store Bolivia.</p>
     </footer>
 
@@ -204,6 +299,7 @@
         function orderView() {
             return {
                 initialized: false,
+                copied: false,
                 order: {
                     id: '',
                     total: 0,
@@ -211,6 +307,20 @@
                     items: []
                 },
                 orderDateFormatted: '',
+
+                get totalUnits() {
+                    return (this.order.items || []).reduce((acc, item) => acc + (item.qty || 0), 0);
+                },
+
+                copyOrderId() {
+                    if (!this.order.id) return;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(this.order.id).then(() => {
+                            this.copied = true;
+                            setTimeout(() => { this.copied = false; }, 1800);
+                        }).catch(() => {});
+                    }
+                },
 
                 sanitizeOrderId(rawId) {
                     if (typeof rawId === 'string' && /^MC-[A-Z0-9-]{3,16}$/i.test(rawId.trim())) {

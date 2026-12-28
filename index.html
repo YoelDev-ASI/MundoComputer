@@ -128,7 +128,9 @@
     <!-- CONTENIDO PRINCIPAL -->
     <main id="main-content" class="flex-grow w-full">
 
-        <!-- HERO BANNER DE ESCRITORIO FULL-BLEED CON CARRUSEL (SOLO PC >= 769px) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-2 md:pt-6 md:pb-6 w-full">
+
+        <!-- HERO BANNER DE ESCRITORIO CON CARRUSEL SIMÉTRICO (SOLO PC >= 769px) -->
         <section class="pc-hero-banner hidden md:flex"
                  aria-label="Carrusel destacado Mundo Computer Bolivia"
                  @touchstart.passive="onHeroTouchStart($event)"
@@ -139,11 +141,11 @@
                  :style="'transform: translateX(-' + (heroSlide * 100) + '%)'"
                  aria-hidden="true">
                 <template x-for="(slide, idx) in heroSlides" :key="'pc-' + slide.src">
-                    <div class="pc-hero-slide">
+                    <div class="pc-hero-slide" :style="'background: ' + (slide.pcBg || '#E3E7EA')">
                         <img :src="slide.src"
                              :alt="slide.alt"
                              class="pc-hero-bg-image"
-                             :style="'object-position: ' + (slide.pcPosition || 'center center')"
+                             :style="'object-fit: ' + (slide.pcFit || 'cover') + '; object-position: ' + (slide.pcPosition || 'center center')"
                              :loading="idx === 0 ? 'eager' : 'lazy'"
                              :fetchpriority="idx === 0 ? 'high' : 'auto'"
                              decoding="async"
@@ -154,7 +156,7 @@
 
             <div class="pc-hero-blur-panel" aria-hidden="true"></div>
 
-            <div class="pc-hero-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="pc-hero-inner w-full">
                 <div class="pc-hero-content">
                     <div class="mb-2 sm:mb-3 flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-gamer-cyan animate-pulse" aria-hidden="true"></span>
@@ -164,7 +166,7 @@
                         Todo lo que tu <br>
                         PC Necesita
                     </h1>
-                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg mb-5 sm:mb-6 font-medium">
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed max-w-md mb-5 sm:mb-6 font-medium">
                         Hardware &amp; periféricos gamer de alto rendimiento con asesoría directa y envíos a toda Bolivia.
                     </p>
                     <div class="flex items-center gap-3">
@@ -217,8 +219,6 @@
                 </template>
             </div>
         </section>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-2 md:pb-6 w-full">
 
         <!-- VITRINA DE MARCAS ALIADAS -->
         <div class="pc-brands-strip" aria-label="Marcas disponibles">
@@ -391,9 +391,27 @@
 
                 // Carrusel Hero (Móvil y PC - 3 imágenes)
                 heroSlides: [
-                    { src: 'images/SetupFondo.jpg', alt: 'Setup gamer con periféricos de alto rendimiento', pcPosition: 'center 82%' },
-                    { src: 'images/banners/setupspace.png', alt: 'Espacio de escritorio y setup gamer moderno', pcPosition: 'center center' },
-                    { src: 'images/banners/perifericos.jpg', alt: 'Periféricos gaming de precisión', pcPosition: 'center center' }
+                    {
+                        src: 'images/SetupFondo.jpg',
+                        alt: 'Setup gamer con periféricos de alto rendimiento',
+                        pcFit: 'cover',
+                        pcPosition: 'center 68%',
+                        pcBg: '#DCE3EA'
+                    },
+                    {
+                        src: 'images/banners/setupspace.png',
+                        alt: 'Espacio de escritorio y setup gamer moderno',
+                        pcFit: 'cover',
+                        pcPosition: 'center 62%',
+                        pcBg: '#090C12'
+                    },
+                    {
+                        src: 'images/banners/perifericos.jpg',
+                        alt: 'Periféricos gaming de precisión',
+                        pcFit: 'contain',
+                        pcPosition: 'right center',
+                        pcBg: 'linear-gradient(180deg, #FCD968 0%, #FBCA4A 32%, #F39132 66%, #E86829 100%)'
+                    }
                 ],
                 heroSlide: 0,
                 heroAutoplayPaused: false,
