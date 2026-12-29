@@ -4,16 +4,18 @@
    Paleta Oficial: #161616, #393E46, #36434A, #EEEEEE
    ========================================================================== */
 
-/* Hero Banner de Escritorio (PC) - Centrado simétrico alineado con max-w-7xl */
+/* Hero Banner de Escritorio (PC) - Full-bleed de borde a borde pegado al header */
 .pc-hero-banner {
     position: relative;
     width: 100%;
-    border-radius: 24px;
+    margin: 0;
+    border-radius: 0;
     overflow: hidden;
     background: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    height: clamp(450px, 36vw, 510px);
+    border: none;
+    border-bottom: 1px solid #E5E7EB;
+    box-shadow: none;
+    height: clamp(420px, 34vw, 680px);
     display: flex;
     align-items: center;
 }
@@ -51,44 +53,9 @@
     pointer-events: none;
 }
 
-.pc-hero-overlay {
-    display: none !important;
-}
-
-/* Panel borroso limpio a la izquierda para máxima legibilidad del texto */
+.pc-hero-overlay,
 .pc-hero-blur-panel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 56%;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    background: rgba(255, 255, 255, 0.8);
-    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.96) 56%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
-    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.96) 56%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
-    border-right: none;
-    box-shadow: none;
-    z-index: 1;
-    pointer-events: none;
-}
-
-@media (max-width: 1100px) and (min-width: 769px) {
-    .pc-hero-blur-panel {
-        width: 62%;
-    }
-}
-
-.pc-hero-inner {
-    position: relative;
-    z-index: 2;
-}
-
-.pc-hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 560px;
-    padding: 48px 48px 56px 72px;
+    display: none !important;
 }
 
 /* Controles de navegación del carrusel Hero PC */
@@ -118,11 +85,11 @@
 }
 
 .pc-hero-nav-btn--prev {
-    left: 16px;
+    left: 24px;
 }
 
 .pc-hero-nav-btn--next {
-    right: 16px;
+    right: 24px;
 }
 
 .pc-hero-dots {
@@ -166,9 +133,15 @@
     opacity: 0.9;
 }
 
-/* Hero móvil oculto en escritorio */
+/* Hero móvil oculto en escritorio y Hero PC oculto en móvil */
 @media (min-width: 769px) {
     .mobile-hero-banner {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .pc-hero-banner {
         display: none !important;
     }
 }

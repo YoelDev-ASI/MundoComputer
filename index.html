@@ -16,7 +16,8 @@
     <meta property="og:locale" content="es_BO">
     <meta property="og:site_name" content="Mundo Computer Web">
     <meta property="og:title" content="Mundo Computer | Tienda Gamer &amp; Hardware Bolivia">
-    <meta property="og:description" content="Hardware y periféricos gamer de alto rendimiento con asesoría directa y envíos a toda Bolivia.">
+    <meta property="og:description"
+        content="Hardware y periféricos gamer de alto rendimiento con asesoría directa y envíos a toda Bolivia.">
     <meta property="og:image" content="images/SetupFondo.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -38,7 +39,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 
     <!-- Estilos Modulares -->
-    <link rel="stylesheet" href="css/app.css?v=20261224b">
+    <link rel="stylesheet" href="css/app.css?v=20261229b">
 
     <!-- Datos Estructurados Schema.org -->
     <script type="application/ld+json">
@@ -66,60 +67,51 @@
     <script>window.MundoLayout.renderHeader({ page: 'home' });</script>
 
     <!-- HERO MÓVIL: CARRUSEL CENTRADO CON ESPACIO EN TODOS SUS BORDES (SOLO TELÉFONOS <= 768px) -->
-    <section class="mobile-hero-banner md:hidden px-4 pt-5 pb-1"
-             aria-label="Carrusel destacado Mundo Computer Bolivia"
-             @click="stopHeroAutoplay()">
+    <section class="mobile-hero-banner md:hidden px-4 pt-5 pb-1" aria-label="Carrusel destacado Mundo Computer Bolivia"
+        @click="stopHeroAutoplay()">
         <div class="relative mx-auto w-full rounded-2xl overflow-hidden border border-gamer-gris shadow-sm bg-gamer-carbon"
-             @touchstart.passive="onHeroTouchStart($event)"
-             @touchend.passive="onHeroTouchEnd($event)">
+            @touchstart.passive="onHeroTouchStart($event)" @touchend.passive="onHeroTouchEnd($event)">
 
             <!-- Pista de imágenes deslizante -->
             <div class="flex transition-transform duration-500 ease-out will-change-transform"
-                 :style="'transform: translateX(-' + (heroSlide * 100) + '%)'">
+                :style="'transform: translateX(-' + (heroSlide * 100) + '%)'">
                 <template x-for="(slide, idx) in heroSlides" :key="slide.src">
                     <div class="w-full flex-shrink-0 aspect-[16/9] bg-gamer-carbon">
-                        <img :src="slide.src"
-                             :alt="slide.alt"
-                             class="w-full h-full object-cover block select-none"
-                             :loading="idx === 0 ? 'eager' : 'lazy'"
-                             :fetchpriority="idx === 0 ? 'high' : 'auto'"
-                             decoding="async"
-                             draggable="false">
+                        <img :src="slide.src" :alt="slide.alt"
+                            class="w-full h-full object-cover object-center block select-none"
+                            :loading="idx === 0 ? 'eager' : 'lazy'" :fetchpriority="idx === 0 ? 'high' : 'auto'"
+                            decoding="async" draggable="false">
                     </div>
                 </template>
             </div>
 
             <!-- Botón Anterior -->
-            <button type="button"
-                    @click="prevHeroSlide()"
-                    aria-label="Imagen anterior"
-                    class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <button type="button" @click="prevHeroSlide()" aria-label="Imagen anterior"
+                class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                    aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
             </button>
 
             <!-- Botón Siguiente -->
-            <button type="button"
-                    @click="nextHeroSlide()"
-                    aria-label="Imagen siguiente"
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <button type="button" @click="nextHeroSlide()" aria-label="Imagen siguiente"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                    aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
             </button>
         </div>
 
         <!-- Indicadores (Puntos de navegación del carrusel) -->
-        <div class="flex items-center justify-center gap-2 mt-3" role="tablist" aria-label="Seleccionar imagen del carrusel">
+        <div class="flex items-center justify-center gap-2 mt-3" role="tablist"
+            aria-label="Seleccionar imagen del carrusel">
             <template x-for="(slide, idx) in heroSlides" :key="'dot-' + idx">
-                <button type="button"
-                        role="tab"
-                        :aria-selected="(heroSlide === idx).toString()"
-                        :aria-label="'Ver imagen ' + (idx + 1)"
-                        @click="goToHeroSlide(idx)"
-                        class="h-2 rounded-full transition-all duration-300"
-                        :class="heroSlide === idx ? 'w-6 bg-gamer-cyan' : 'w-2 bg-slate-400/70 hover:bg-slate-500'">
+                <button type="button" role="tab" :aria-selected="(heroSlide === idx).toString()"
+                    :aria-label="'Ver imagen ' + (idx + 1)" @click="goToHeroSlide(idx)"
+                    class="h-2 rounded-full transition-all duration-300"
+                    :class="heroSlide === idx ? 'w-6 bg-gamer-cyan' : 'w-2 bg-slate-400/70 hover:bg-slate-500'">
                 </button>
             </template>
         </div>
@@ -128,79 +120,39 @@
     <!-- CONTENIDO PRINCIPAL -->
     <main id="main-content" class="flex-grow w-full">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-2 md:pt-6 md:pb-6 w-full">
+        <!-- HERO BANNER DE ESCRITORIO FULL-BLEED (ANCHO Y BORDE SUPERIOR COMPLETOS EN PC >= 769px) -->
+        <section class="pc-hero-banner hidden md:flex" aria-label="Carrusel destacado Mundo Computer Bolivia"
+            @click="stopHeroAutoplay()" @touchstart.passive="onHeroTouchStart($event)"
+            @touchend.passive="onHeroTouchEnd($event)">
 
-        <!-- HERO BANNER DE ESCRITORIO CON CARRUSEL SIMÉTRICO (SOLO PC >= 769px) -->
-        <section class="pc-hero-banner hidden md:flex"
-                 aria-label="Carrusel destacado Mundo Computer Bolivia"
-                 @touchstart.passive="onHeroTouchStart($event)"
-                 @touchend.passive="onHeroTouchEnd($event)">
+            <h1 class="sr-only">Mundo Computer Bolivia — Todo lo que tu PC Necesita</h1>
 
             <!-- Pista de imágenes deslizante -->
-            <div class="pc-hero-slides-track"
-                 :style="'transform: translateX(-' + (heroSlide * 100) + '%)'"
-                 aria-hidden="true">
+            <div class="pc-hero-slides-track" :style="'transform: translateX(-' + (heroSlide * 100) + '%)'">
                 <template x-for="(slide, idx) in heroSlides" :key="'pc-' + slide.src">
                     <div class="pc-hero-slide" :style="'background: ' + (slide.pcBg || '#E3E7EA')">
-                        <img :src="slide.src"
-                             :alt="slide.alt"
-                             class="pc-hero-bg-image"
-                             :style="'object-fit: ' + (slide.pcFit || 'cover') + '; object-position: ' + (slide.pcPosition || 'center center')"
-                             :loading="idx === 0 ? 'eager' : 'lazy'"
-                             :fetchpriority="idx === 0 ? 'high' : 'auto'"
-                             decoding="async"
-                             draggable="false">
+                        <img :src="slide.src" :alt="slide.alt" class="pc-hero-bg-image"
+                            :style="'object-fit: ' + (slide.pcFit || 'cover') + '; object-position: ' + (slide.pcPosition || 'center center') + '; transform: ' + (slide.pcTransform || 'none')"
+                            :loading="idx === 0 ? 'eager' : 'lazy'" :fetchpriority="idx === 0 ? 'high' : 'auto'"
+                            decoding="async" draggable="false">
                     </div>
                 </template>
             </div>
 
-            <div class="pc-hero-blur-panel" aria-hidden="true"></div>
-
-            <div class="pc-hero-inner w-full">
-                <div class="pc-hero-content">
-                    <div class="mb-2 sm:mb-3 flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-gamer-cyan animate-pulse" aria-hidden="true"></span>
-                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-gamer-cyan">Mundo Computer Bolivia</span>
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-gamer-blanco uppercase tracking-tight leading-tight sm:leading-none mb-3 sm:mb-4">
-                        Todo lo que tu <br>
-                        PC Necesita
-                    </h1>
-                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed max-w-md mb-5 sm:mb-6 font-medium">
-                        Hardware &amp; periféricos gamer de alto rendimiento con asesoría directa y envíos a toda Bolivia.
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <a href="categoria.html"
-                            class="hero-cta-btn inline-flex items-center justify-center gap-2 bg-gamer-cyan hover:bg-[#273238] text-white font-black text-xs sm:text-sm uppercase tracking-wider px-6 sm:px-8 py-3.5 rounded-xl transition-colors">
-                            <span>Explorar productos</span>
-                            <svg class="w-4 h-4 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </a>
-                        <a href="categoria.html?cat=novedades"
-                            class="inline-flex items-center justify-center bg-gamer-carbon border border-gamer-gris hover:bg-gray-100 text-gamer-blanco font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all">
-                            Ver Novedades
-                        </a>
-                    </div>
-                </div>
-            </div>
-
             <!-- Botón Anterior (PC) -->
-            <button type="button"
-                    @click.stop="prevHeroSlide()"
-                    aria-label="Imagen anterior"
-                    class="pc-hero-nav-btn pc-hero-nav-btn--prev">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <button type="button" @click.stop="prevHeroSlide()" aria-label="Imagen anterior"
+                class="pc-hero-nav-btn pc-hero-nav-btn--prev">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                    aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
             </button>
 
             <!-- Botón Siguiente (PC) -->
-            <button type="button"
-                    @click.stop="nextHeroSlide()"
-                    aria-label="Imagen siguiente"
-                    class="pc-hero-nav-btn pc-hero-nav-btn--next">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <button type="button" @click.stop="nextHeroSlide()" aria-label="Imagen siguiente"
+                class="pc-hero-nav-btn pc-hero-nav-btn--next">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                    aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
             </button>
@@ -208,162 +160,186 @@
             <!-- Indicadores (Puntos de navegación del carrusel PC) -->
             <div class="pc-hero-dots" role="tablist" aria-label="Seleccionar imagen del carrusel">
                 <template x-for="(slide, idx) in heroSlides" :key="'pc-dot-' + idx">
-                    <button type="button"
-                            role="tab"
-                            :aria-selected="(heroSlide === idx).toString()"
-                            :aria-label="'Ver imagen ' + (idx + 1)"
-                            @click.stop="goToHeroSlide(idx)"
-                            class="h-2 rounded-full transition-all duration-300"
-                            :class="heroSlide === idx ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'">
+                    <button type="button" role="tab" :aria-selected="(heroSlide === idx).toString()"
+                        :aria-label="'Ver imagen ' + (idx + 1)" @click.stop="goToHeroSlide(idx)"
+                        class="h-2 rounded-full transition-all duration-300"
+                        :class="heroSlide === idx ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'">
                     </button>
                 </template>
             </div>
         </section>
 
-        <!-- VITRINA DE MARCAS ALIADAS -->
-        <div class="pc-brands-strip" aria-label="Marcas disponibles">
-            <div class="pc-brands-grid">
-                <span class="pc-brand-item">ASUS ROG</span>
-                <span class="pc-brand-item">LOGITECH G</span>
-                <span class="pc-brand-item">RAZER</span>
-                <span class="pc-brand-item">REDRAGON</span>
-                <span class="pc-brand-item">CORSAIR</span>
-                <span class="pc-brand-item">HYPERX</span>
-            </div>
-        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-2 md:pb-6 w-full">
 
-        <!-- SECCIÓN NOVEDADES: PRODUCTOS NUEVOS -->
-        <section class="mb-14" aria-labelledby="sec-novedades">
-            <div class="flex items-center justify-between mb-6 gap-4">
-                <div class="flex items-center gap-3">
-                    <span class="w-2 h-7 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
-                    <h2 id="sec-novedades" class="text-xl sm:text-2xl font-black text-gamer-blanco uppercase tracking-wider">Últimas Novedades</h2>
+            <!-- VITRINA DE MARCAS ALIADAS -->
+            <div class="pc-brands-strip" aria-label="Marcas disponibles">
+                <div class="pc-brands-grid">
+                    <span class="pc-brand-item">ASUS ROG</span>
+                    <span class="pc-brand-item">LOGITECH G</span>
+                    <span class="pc-brand-item">RAZER</span>
+                    <span class="pc-brand-item">REDRAGON</span>
+                    <span class="pc-brand-item">CORSAIR</span>
+                    <span class="pc-brand-item">HYPERX</span>
                 </div>
-                <a href="categoria.html?cat=novedades" class="text-xs font-bold uppercase tracking-wider text-gamer-cyan hover:underline whitespace-nowrap">Ver todo &rarr;</a>
             </div>
 
-            <div class="pc-catalog-grid" x-cloak>
-                <template x-for="prod in newArrivals" :key="'new-' + prod.id">
-                    <article class="pc-product-card group">
-                        <template x-if="window.getDiscountPercent(prod) > 0">
-                            <span class="mc-discount-badge" :aria-label="window.getDiscountPercent(prod) + '% de descuento'">
-                                <span class="mc-discount-badge__pct" x-text="window.getDiscountPercent(prod) + '%'"></span>
-                                <span class="mc-discount-badge__off">OFF</span>
-                            </span>
-                        </template>
-                        <a :href="'producto.html?slug=' + prod.slug" class="pc-product-image-wrap block">
-                            <img :src="prod.image_url" :alt="prod.name" class="pc-product-image" loading="lazy" decoding="async" onerror="window.handleImgError(this)">
-                        </a>
-                        <div>
-                            <span class="pc-product-brand" x-text="prod.brand"></span>
-                            <h3 class="pc-product-title">
-                                <a :href="'producto.html?slug=' + prod.slug" x-text="prod.name"></a>
-                            </h3>
-                            <div class="pc-price-wrap">
-                                <template x-if="prod.old_price">
-                                    <span class="pc-price-old" x-text="window.formatPrice(prod.old_price)"></span>
-                                </template>
-                                <span class="pc-price-current" x-text="window.formatPrice(prod.price)"></span>
+            <!-- SECCIÓN NOVEDADES: PRODUCTOS NUEVOS -->
+            <section class="mb-14" aria-labelledby="sec-novedades">
+                <div class="flex items-center justify-between mb-6 gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-7 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
+                        <h2 id="sec-novedades"
+                            class="text-xl sm:text-2xl font-black text-gamer-blanco uppercase tracking-wider">Últimas
+                            Novedades</h2>
+                    </div>
+                    <a href="categoria.html?cat=novedades"
+                        class="text-xs font-bold uppercase tracking-wider text-gamer-cyan hover:underline whitespace-nowrap">Ver
+                        todo &rarr;</a>
+                </div>
+
+                <div class="pc-catalog-grid" x-cloak>
+                    <template x-for="prod in newArrivals" :key="'new-' + prod.id">
+                        <article class="pc-product-card group">
+                            <template x-if="window.getDiscountPercent(prod) > 0">
+                                <span class="mc-discount-badge"
+                                    :aria-label="window.getDiscountPercent(prod) + '% de descuento'">
+                                    <span class="mc-discount-badge__pct"
+                                        x-text="window.getDiscountPercent(prod) + '%'"></span>
+                                    <span class="mc-discount-badge__off">OFF</span>
+                                </span>
+                            </template>
+                            <a :href="'producto.html?slug=' + prod.slug" class="pc-product-image-wrap block">
+                                <img :src="prod.image_url" :alt="prod.name" class="pc-product-image" loading="lazy"
+                                    decoding="async" onerror="window.handleImgError(this)">
+                            </a>
+                            <div>
+                                <span class="pc-product-brand" x-text="prod.brand"></span>
+                                <h3 class="pc-product-title">
+                                    <a :href="'producto.html?slug=' + prod.slug" x-text="prod.name"></a>
+                                </h3>
+                                <div class="pc-price-wrap">
+                                    <template x-if="prod.old_price">
+                                        <span class="pc-price-old" x-text="window.formatPrice(prod.old_price)"></span>
+                                    </template>
+                                    <span class="pc-price-current" x-text="window.formatPrice(prod.price)"></span>
+                                </div>
                             </div>
-                        </div>
-                    </article>
-                </template>
-            </div>
-        </section>
-
-        <!-- SECCIÓN TECLADOS: DESTACADOS -->
-        <section class="mb-14" aria-labelledby="sec-teclados">
-            <div class="flex items-center justify-between mb-6 gap-4">
-                <div class="flex items-center gap-3">
-                    <span class="w-2 h-7 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
-                    <h2 id="sec-teclados" class="text-xl sm:text-2xl font-black text-gamer-blanco uppercase tracking-wider">Teclados Mecánicos &amp; Gamer</h2>
+                        </article>
+                    </template>
                 </div>
-                <a href="categoria.html?cat=keyboards" class="text-xs font-bold uppercase tracking-wider text-gamer-cyan hover:underline whitespace-nowrap">Ver todo &rarr;</a>
-            </div>
+            </section>
 
-            <div class="pc-catalog-grid" x-cloak>
-                <template x-for="prod in featuredKeyboards" :key="'kb-' + prod.id">
-                    <article class="pc-product-card group">
-                        <template x-if="window.getDiscountPercent(prod) > 0">
-                            <span class="mc-discount-badge" :aria-label="window.getDiscountPercent(prod) + '% de descuento'">
-                                <span class="mc-discount-badge__pct" x-text="window.getDiscountPercent(prod) + '%'"></span>
-                                <span class="mc-discount-badge__off">OFF</span>
-                            </span>
-                        </template>
-                        <a :href="'producto.html?slug=' + prod.slug" class="pc-product-image-wrap block">
-                            <img :src="prod.image_url" :alt="prod.name" class="pc-product-image" loading="lazy" decoding="async" onerror="window.handleImgError(this)">
-                        </a>
-                        <div>
-                            <span class="pc-product-brand" x-text="prod.brand"></span>
-                            <h3 class="pc-product-title">
-                                <a :href="'producto.html?slug=' + prod.slug" x-text="prod.name"></a>
-                            </h3>
-                            <div class="pc-price-wrap">
-                                <template x-if="prod.old_price">
-                                    <span class="pc-price-old" x-text="window.formatPrice(prod.old_price)"></span>
-                                </template>
-                                <span class="pc-price-current" x-text="window.formatPrice(prod.price)"></span>
+            <!-- SECCIÓN TECLADOS: DESTACADOS -->
+            <section class="mb-14" aria-labelledby="sec-teclados">
+                <div class="flex items-center justify-between mb-6 gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-7 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
+                        <h2 id="sec-teclados"
+                            class="text-xl sm:text-2xl font-black text-gamer-blanco uppercase tracking-wider">Teclados
+                            Mecánicos &amp; Gamer</h2>
+                    </div>
+                    <a href="categoria.html?cat=keyboards"
+                        class="text-xs font-bold uppercase tracking-wider text-gamer-cyan hover:underline whitespace-nowrap">Ver
+                        todo &rarr;</a>
+                </div>
+
+                <div class="pc-catalog-grid" x-cloak>
+                    <template x-for="prod in featuredKeyboards" :key="'kb-' + prod.id">
+                        <article class="pc-product-card group">
+                            <template x-if="window.getDiscountPercent(prod) > 0">
+                                <span class="mc-discount-badge"
+                                    :aria-label="window.getDiscountPercent(prod) + '% de descuento'">
+                                    <span class="mc-discount-badge__pct"
+                                        x-text="window.getDiscountPercent(prod) + '%'"></span>
+                                    <span class="mc-discount-badge__off">OFF</span>
+                                </span>
+                            </template>
+                            <a :href="'producto.html?slug=' + prod.slug" class="pc-product-image-wrap block">
+                                <img :src="prod.image_url" :alt="prod.name" class="pc-product-image" loading="lazy"
+                                    decoding="async" onerror="window.handleImgError(this)">
+                            </a>
+                            <div>
+                                <span class="pc-product-brand" x-text="prod.brand"></span>
+                                <h3 class="pc-product-title">
+                                    <a :href="'producto.html?slug=' + prod.slug" x-text="prod.name"></a>
+                                </h3>
+                                <div class="pc-price-wrap">
+                                    <template x-if="prod.old_price">
+                                        <span class="pc-price-old" x-text="window.formatPrice(prod.old_price)"></span>
+                                    </template>
+                                    <span class="pc-price-current" x-text="window.formatPrice(prod.price)"></span>
+                                </div>
                             </div>
-                        </div>
-                    </article>
-                </template>
-            </div>
-        </section>
-
-        <!-- SECCIÓN ACCESORIOS PARA SETUP -->
-        <section class="mb-4 md:mb-8" aria-labelledby="sec-accesorios">
-            <div class="flex items-center justify-between mb-6 gap-4">
-                <div class="flex items-center gap-3">
-                    <span class="w-2 h-7 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
-                    <h2 id="sec-accesorios" class="text-xl sm:text-2xl font-black text-gamer-blanco uppercase tracking-wider">Accesorios &amp; Decoración de Setup</h2>
+                        </article>
+                    </template>
                 </div>
-                <a href="categoria.html?cat=accessories" class="text-xs font-bold uppercase tracking-wider text-gamer-cyan hover:underline whitespace-nowrap">Ver todo &rarr;</a>
-            </div>
+            </section>
 
-            <!-- Banner Destacado de Setup (En móvil: solo imagen natural; en PC: imagen limpia con botón CTA) -->
-            <div class="setup-feature-banner rounded-2xl overflow-hidden mb-6 border border-gamer-gris relative md:h-64 flex items-end shadow-sm">
-                <a href="categoria.html?cat=accessories" class="block w-full md:hidden" aria-label="Explorar Accesorios de Setup">
-                    <img src="images/banners/setup_accessories.jpg" alt="Accesorios e iluminación para setup gamer"
-                        class="w-full h-auto block object-cover" loading="lazy" decoding="async" width="1000" height="558">
-                </a>
-                <img src="images/banners/setup_accessories.jpg" alt="Accesorios e iluminación para setup gamer"
-                    class="hidden md:block absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1000" height="558">
-                <div class="setup-banner-content hidden md:block relative z-10 p-6 sm:p-8">
+            <!-- SECCIÓN ACCESORIOS PARA SETUP -->
+            <section class="mb-4 md:mb-8" aria-labelledby="sec-accesorios">
+                <div class="flex items-center justify-between mb-6 gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-7 bg-gamer-cyan rounded-full" aria-hidden="true"></span>
+                        <h2 id="sec-accesorios"
+                            class="text-xl sm:text-2xl font-black text-gamer-blanco uppercase tracking-wider">Accesorios
+                            &amp; Decoración de Setup</h2>
+                    </div>
                     <a href="categoria.html?cat=accessories"
-                        class="inline-block bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] font-black text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition-colors">
-                        Explorar Accesorios
-                    </a>
+                        class="text-xs font-bold uppercase tracking-wider text-gamer-cyan hover:underline whitespace-nowrap">Ver
+                        todo &rarr;</a>
                 </div>
-            </div>
 
-            <div class="pc-catalog-grid" x-cloak>
-                <template x-for="prod in featuredAccessories" :key="'acc-' + prod.id">
-                    <article class="pc-product-card group">
-                        <template x-if="window.getDiscountPercent(prod) > 0">
-                            <span class="mc-discount-badge" :aria-label="window.getDiscountPercent(prod) + '% de descuento'">
-                                <span class="mc-discount-badge__pct" x-text="window.getDiscountPercent(prod) + '%'"></span>
-                                <span class="mc-discount-badge__off">OFF</span>
-                            </span>
-                        </template>
-                        <a :href="'producto.html?slug=' + prod.slug" class="pc-product-image-wrap block">
-                            <img :src="prod.image_url" :alt="prod.name" class="pc-product-image" loading="lazy" decoding="async" onerror="window.handleImgError(this)">
+                <!-- Banner Destacado de Setup (En móvil: solo imagen natural; en PC: imagen limpia con botón CTA) -->
+                <div
+                    class="setup-feature-banner rounded-2xl overflow-hidden mb-6 border border-gamer-gris relative md:h-64 flex items-end shadow-sm">
+                    <a href="categoria.html?cat=accessories" class="block w-full md:hidden"
+                        aria-label="Explorar Accesorios de Setup">
+                        <img src="images/banners/setup_accessories.jpg" alt="Accesorios e iluminación para setup gamer"
+                            class="w-full h-auto block object-cover" loading="lazy" decoding="async" width="1000"
+                            height="558">
+                    </a>
+                    <img src="images/banners/setup_accessories.jpg" alt="Accesorios e iluminación para setup gamer"
+                        class="hidden md:block absolute inset-0 w-full h-full object-cover" loading="lazy"
+                        decoding="async" width="1000" height="558">
+                    <div class="setup-banner-content hidden md:block relative z-10 p-6 sm:p-8">
+                        <a href="categoria.html?cat=accessories"
+                            class="inline-block bg-[#FFC812] hover:bg-[#E5B20D] text-[#161616] font-black text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition-colors">
+                            Explorar Accesorios
                         </a>
-                        <div>
-                            <span class="pc-product-brand" x-text="prod.brand"></span>
-                            <h3 class="pc-product-title">
-                                <a :href="'producto.html?slug=' + prod.slug" x-text="prod.name"></a>
-                            </h3>
-                            <div class="pc-price-wrap">
-                                <template x-if="prod.old_price">
-                                    <span class="pc-price-old" x-text="window.formatPrice(prod.old_price)"></span>
-                                </template>
-                                <span class="pc-price-current" x-text="window.formatPrice(prod.price)"></span>
+                    </div>
+                </div>
+
+                <div class="pc-catalog-grid" x-cloak>
+                    <template x-for="prod in featuredAccessories" :key="'acc-' + prod.id">
+                        <article class="pc-product-card group">
+                            <template x-if="window.getDiscountPercent(prod) > 0">
+                                <span class="mc-discount-badge"
+                                    :aria-label="window.getDiscountPercent(prod) + '% de descuento'">
+                                    <span class="mc-discount-badge__pct"
+                                        x-text="window.getDiscountPercent(prod) + '%'"></span>
+                                    <span class="mc-discount-badge__off">OFF</span>
+                                </span>
+                            </template>
+                            <a :href="'producto.html?slug=' + prod.slug" class="pc-product-image-wrap block">
+                                <img :src="prod.image_url" :alt="prod.name" class="pc-product-image" loading="lazy"
+                                    decoding="async" onerror="window.handleImgError(this)">
+                            </a>
+                            <div>
+                                <span class="pc-product-brand" x-text="prod.brand"></span>
+                                <h3 class="pc-product-title">
+                                    <a :href="'producto.html?slug=' + prod.slug" x-text="prod.name"></a>
+                                </h3>
+                                <div class="pc-price-wrap">
+                                    <template x-if="prod.old_price">
+                                        <span class="pc-price-old" x-text="window.formatPrice(prod.old_price)"></span>
+                                    </template>
+                                    <span class="pc-price-current" x-text="window.formatPrice(prod.price)"></span>
+                                </div>
                             </div>
-                        </div>
-                    </article>
-                </template>
-            </div>
-        </section>
+                        </article>
+                    </template>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -392,7 +368,7 @@
                 // Carrusel Hero (Móvil y PC - 3 imágenes)
                 heroSlides: [
                     {
-                        src: 'images/SetupFondo.jpg',
+                        src: 'images/SetupFondo.png',
                         alt: 'Setup gamer con periféricos de alto rendimiento',
                         pcFit: 'cover',
                         pcPosition: 'center 68%',
@@ -406,11 +382,12 @@
                         pcBg: '#090C12'
                     },
                     {
-                        src: 'images/banners/perifericos.jpg',
+                        src: 'images/banners/Perifericos.png',
                         alt: 'Periféricos gaming de precisión',
-                        pcFit: 'contain',
-                        pcPosition: 'right center',
-                        pcBg: 'linear-gradient(180deg, #FCD968 0%, #FBCA4A 32%, #F39132 66%, #E86829 100%)'
+                        pcFit: 'cover',
+                        pcPosition: 'center 25%',
+                        pcTransform: 'none',
+                        pcBg: 'linear-gradient(180deg, #FFE100 0%, #FFAE00 45%, #FF6200 100%)'
                     }
                 ],
                 heroSlide: 0,
